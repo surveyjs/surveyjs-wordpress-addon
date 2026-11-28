@@ -285,4 +285,34 @@ test.describe("Survey Creator in the form editor", () => {
       return focused ? focused.getPosition().lineNumber : 0;
     })).toBe(errorLine);
   });
+
+  test("keeps the header, the tabs and the panel in place when switching tabs in full screen", async ({ page }) => {
+    await page.goto(LIST_URL);
+    await page.locator("#wpbody-content").getByRole("link", { name: "Add New Form" }).click();
+    await page.getByRole("button", { name: "Create blank form" }).click();
+    await expect(page).toHaveURL(/page=surveyjs_editor/);
+    const id = Number(new URL(page.url()).searchParams.get("id"));
+    try {
+      await expect(page.locator(".wp-sjs-editor")).toHaveClass(/wp-sjs-addon-fullscreen/);
+      const tabs = page.locator(".wp-sjs-editor__tabs .nav-tab");
+      const layout = () => page.evaluate(() => ["__header", "__tabs", "__columns"].map((part) => {
+        const box = document.querySelector(".wp-sjs-editor" + part).getBoundingClientRect();
+        return [box.top, box.height];
+      }));
+
+      for (const width of [1400, 700]) {
+        await page.setViewportSize({ width, height: 800 });
+        await tabs.first().click();
+        await expect(page.locator(".svc-creator")).toBeVisible();
+        const expected = await layout();
+        for (const tab of await tabs.evaluateAll((items) => items.map((item) => item.dataset.tab))) {
+          await page.locator(`.wp-sjs-editor__tabs .nav-tab[data-tab="${tab}"]`).click();
+          await expect(page.locator(".wp-sjs-editor")).toHaveAttribute("data-active-tab", tab);
+          expect(await layout(), tab).toEqual(expected);
+        }
+      }
+    } finally {
+      contract("cleanup", id);
+    }
+  });
 });
