@@ -42,6 +42,15 @@ class SurveyJS_Addon_Updater {
             'url'          => self::download_page_url(),
             'package'      => self::package_url(),
             'requires_php' => '8.2',
+            'icons'        => self::icons(),
+        );
+    }
+
+    public static function icons() {
+        return array(
+            '1x'  => plugins_url( 'assets/icon-128x128.png', SURVEYJS_ADDON_FILE ),
+            '2x'  => plugins_url( 'assets/icon-256x256.png', SURVEYJS_ADDON_FILE ),
+            'svg' => plugins_url( 'assets/icon.svg', SURVEYJS_ADDON_FILE ),
         );
     }
 
@@ -60,6 +69,7 @@ class SurveyJS_Addon_Updater {
             'requires'      => '6.5',
             'requires_php'  => '8.2',
             'download_link' => self::package_url(),
+            'icons'         => self::icons(),
             'sections'      => array(
                 'description' => '<p>' . esc_html__( 'Adds Survey Creator with the AI assistant, PDF export and analytics to SurveyJS Forms.', 'surveyjs-forms-addon' ) . '</p>'
                     . '<p>' . esc_html__( 'SurveyJS Forms Add-on is released together with SurveyJS Forms and always has the same version.', 'surveyjs-forms-addon' ) . '</p>'
