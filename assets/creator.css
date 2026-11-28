@@ -51,6 +51,11 @@ body {
     height: 100%;
 }
 
+/* Creator's "Powered by SurveyJS" banner floats over the bottom of the toolbox and would cover its last items. */
+.svc-creator__area--with-banner .svc-toolbox .sv-scroll__scroller {
+    padding-bottom: 112px;
+}
+
 .wp-sjs-addon-creator__loading {
     margin: 0;
     padding: 12px;
