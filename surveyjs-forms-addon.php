@@ -3,7 +3,7 @@
 Plugin Name: SurveyJS Forms Add-on
 Plugin URI: https://surveyjs.io/
 Description: Adds Survey Creator with the AI assistant, PDF export and analytics to SurveyJS Forms.
-Version: 3.2.4
+Version: 3.2.8
 Requires at least: 6.5
 Requires PHP: 8.2
 Requires Plugins: surveyjs
@@ -22,9 +22,9 @@ if ( defined( 'SURVEYJS_ADDON_VERSION' ) ) {
     return;
 }
 
-define( 'SURVEYJS_ADDON_VERSION', '3.2.4' );
+define( 'SURVEYJS_ADDON_VERSION', '3.2.8' );
 define( 'SURVEYJS_ADDON_DB_VERSION', '1' );
-define( 'SURVEYJS_ADDON_MIN_BASE_VERSION', '3.2.4' );
+define( 'SURVEYJS_ADDON_MIN_BASE_VERSION', '3.2.8' );
 define( 'SURVEYJS_ADDON_LIBRARY_VERSION', '3.2.8' );
 define( 'SURVEYJS_ADDON_FILE', __FILE__ );
 

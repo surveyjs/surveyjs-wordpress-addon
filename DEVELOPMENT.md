@@ -223,7 +223,7 @@ The add-on is not on wordpress.org, so translate.wordpress.org gives it no langu
 User side: [README.md → Install with Composer](README.md#install-with-composer).
 
 - Check: `composer validate --no-check-lock` (e.g. `docker run --rm -v "$PWD:/app" composer:2 composer validate --no-check-lock`). Not `--strict`: the exact `wp-plugin/surveyjs` constraint is deliberate and is reported as a warning ("exact version constraints … should be avoided").
-- `composer.json` has no `version`: Packagist takes it from the git tag, so the tag (`3.2.4` or `v3.2.4`) must equal `Version:` in `surveyjs-forms-addon.php`. On each release bump the `wp-plugin/surveyjs` constraint in `composer.json` together with `SURVEYJS_ADDON_VERSION` and `SURVEYJS_ADDON_MIN_BASE_VERSION`.
+- `composer.json` has no `version`: Packagist takes it from the git tag, so the tag (`3.2.8` or `v3.2.8`) must equal `Version:` in `surveyjs-forms-addon.php`. On each release bump the `wp-plugin/surveyjs` constraint in `composer.json` together with `SURVEYJS_ADDON_VERSION` and `SURVEYJS_ADDON_MIN_BASE_VERSION`.
 - Packagist reads `composer.json` from the tag, and the installed files come from GitHub's archive of the tag, which honors `export-ignore` in `.gitattributes`: the Composer install has the same files as the Upload zip (no `composer.json`, `tests/`, `scripts/`, `package.json`). `--prefer-source` clones the whole repository instead.
 - Packagist setup: the GitHub repository must be public, then submit it at https://packagist.org/packages/submit and keep the GitHub hook (Packagist's GitHub app or a webhook to `https://packagist.org/api/github`) so new tags appear automatically.
 
@@ -251,7 +251,7 @@ Everything below is in SurveyJS Forms (`surveyjs-wordpress`, `src/trunk`). All h
 | `SurveyJS_SurveyJS::CAPABILITY` | `manage_options` — capability SurveyJS Forms uses for all its pages. |
 | `SurveyJS_SurveyJS::CORE_SCRIPT` / `UI_SCRIPT` / `CORE_STYLE` | Handles of SurveyJS Forms' survey-core JS, survey-js-ui JS and survey-core CSS. Registered on `init` on every request (front end and admin); SurveyJS Forms' editor and results pages enqueue them. |
 | `SurveyJS_SurveyJS::EDITOR_SCRIPT` | Handle of the form editor script (`editor/editor.js`, footer). Depend on it to use `window.surveyjsEditor`. |
-| `SurveyJS_SurveyJS::library_version()` | Form Library version SurveyJS Forms ships, e.g. `3.2.4`. |
+| `SurveyJS_SurveyJS::library_version()` | Form Library version SurveyJS Forms ships, e.g. `3.2.8`. |
 | `SurveyJS_SettingsPage::PAGE` / `OPTION_GROUP` | `surveyjs-settings-page` / `surveyjs-settings-group` — Settings API page and option group of SurveyJS Forms > Settings. |
 | `SurveyJS_SurveyJS::survey_locale( $wp_locale = null )` | Form Library locale code for a WordPress locale (default `determine_locale()`), e.g. `he_IL` → `he`, `pt_BR` → `pt-br`, `nb_NO` → `no`; `''` for English or a language SurveyJS Forms has no `libs/library/i18n` file for. Filter: `surveyjs_form_locale` `( string $code, string $wp_locale )`. |
 

@@ -14,6 +14,6 @@
     "require": {
         "php": ">=8.2",
         "composer/installers": "^1.0 || ^2.0",
-        "wp-plugin/surveyjs": "3.2.4"
+        "wp-plugin/surveyjs": "3.2.8"
     }
 }

@@ -3,7 +3,7 @@ Contributors: devsoftbaltic
 Tags: form builder, survey, pdf, analytics
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 3.2.4
+Stable tag: 3.2.8
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -39,7 +39,7 @@ When the AI connection of SurveyJS Forms is on (SurveyJS Forms > Settings > AI M
 
 The add-on sends nothing to external services for this.
 
-The add-on needs SurveyJS Forms 3.2.4 or later. When SurveyJS Forms is missing or too old, the add-on shows a notice and does not load.
+The add-on needs SurveyJS Forms 3.2.8 or later. When SurveyJS Forms is missing or too old, the add-on shows a notice and does not load.
 
 == Installation ==
 
@@ -72,7 +72,7 @@ The third-party libraries and fonts keep their own licenses (MIT, SIL Open Font 
 
 == Changelog ==
 
-= 3.2.4 =
+= 3.2.8 =
 * Plugin skeleton.
 * Survey Creator in the form editor.
 * Charts on the Entries page.

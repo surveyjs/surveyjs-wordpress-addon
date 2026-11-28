@@ -10,7 +10,7 @@ With the AI connection of SurveyJS Forms on (SurveyJS Forms > Settings > AI MCP)
 
 The add-on is distributed from [surveyjs.io](https://surveyjs.io/wordpress-addon) and as the Composer package `surveyjs/surveyjs-forms-addon`; it is not in the WordPress.org directory.
 
-**Requirements:** WordPress 6.5+, PHP 8.2+, and SurveyJS Forms of the same version as the add-on. Both plugins are released together with the same version number (the add-on 3.2.4 works with SurveyJS Forms 3.2.4).
+**Requirements:** WordPress 6.5+, PHP 8.2+, and SurveyJS Forms of the same version as the add-on. Both plugins are released together with the same version number (the add-on 3.2.8 works with SurveyJS Forms 3.2.8).
 
 - [Install from the zip](#install-from-the-zip) — most sites
 - [Install with Composer](#install-with-composer) — Bedrock and other Composer-managed sites
