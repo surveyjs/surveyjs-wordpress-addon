@@ -315,4 +315,38 @@ test.describe("Survey Creator in the form editor", () => {
       contract("cleanup", id);
     }
   });
+
+  test("shows the whole focus ring of a PDF tab checkbox and no horizontal scrollbar in full screen", async ({ page }) => {
+    await page.goto(LIST_URL);
+    await page.locator("#wpbody-content").getByRole("link", { name: "Add New Form" }).click();
+    await page.getByRole("button", { name: "Create blank form" }).click();
+    await expect(page).toHaveURL(/page=surveyjs_editor/);
+    const id = Number(new URL(page.url()).searchParams.get("id"));
+    try {
+      await expect(page.locator(".wp-sjs-editor")).toHaveClass(/wp-sjs-addon-fullscreen/);
+      await page.locator('.wp-sjs-editor__tabs .nav-tab[data-tab="pdf"]').click();
+      await expect(page.locator("#wp-sjs-addon-pdf-live")).toBeVisible();
+      const checkbox = page.locator(".wp-sjs-addon-pdf input[type=checkbox]").first();
+      for (const width of [1400, 700]) {
+        await page.setViewportSize({ width, height: 800 });
+        await checkbox.focus();
+        const metrics = await checkbox.evaluate((input) => {
+          const columns = input.closest(".wp-sjs-editor__columns");
+          const ring = Math.max(0, ...[...getComputedStyle(input).boxShadow.matchAll(/(-?[\d.]+)px(?=\s*(?:,|$))/g)].map((m) => parseFloat(m[1])));
+          return {
+            ringLeft: input.getBoundingClientRect().left - ring,
+            clipLeft: columns.getBoundingClientRect().left + columns.clientLeft,
+            ring,
+            scrollWidth: columns.scrollWidth,
+            clientWidth: columns.clientWidth
+          };
+        });
+        expect(metrics.ring, `${width}`).toBeGreaterThan(0);
+        expect(metrics.ringLeft, `${width}`).toBeGreaterThanOrEqual(metrics.clipLeft);
+        expect(metrics.scrollWidth, `${width}`).toBe(metrics.clientWidth);
+      }
+    } finally {
+      contract("cleanup", id);
+    }
+  });
 });

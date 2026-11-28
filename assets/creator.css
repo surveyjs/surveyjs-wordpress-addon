@@ -108,9 +108,12 @@ body {
     z-index: 100000;
 }
 
+/* The scroll container clips at its edges; the inset keeps the focus ring of a flush-left checkbox visible without moving the content. */
 .wp-sjs-addon-fullscreen-mode .wp-sjs-editor__columns {
     flex: 1 1 auto;
     min-height: 0;
+    margin-inline: -4px;
+    padding-inline: 4px;
     overflow: auto;
 }
 

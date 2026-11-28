@@ -20,6 +20,7 @@
 
 .wp-sjs-addon-pdf__preview iframe {
     display: block;
+    box-sizing: border-box;
     width: 100%;
     height: calc(100vh - 136px);
     min-height: 480px;
