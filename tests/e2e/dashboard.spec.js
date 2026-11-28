@@ -55,7 +55,9 @@ test.describe("The add-on dashboard", () => {
 
     await page.getByRole("link", { name: `#${newest}`, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`page=surveyjs_results&id=${created.form}&entry=${newest}`));
-    await expect(page.locator("#wp-sjs-result-popup").getByLabel("What is your name?")).toHaveValue("Bob");
+    const entry = page.locator(`#wp-sjs-entry-${newest}`);
+    await expect(entry).toBeVisible();
+    await expect(entry.locator(".wp-sjs-entry__answers")).toContainText("Bob");
     await expect(page.locator("#the-list tr")).toHaveCount(1);
   });
 

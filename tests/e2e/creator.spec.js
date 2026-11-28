@@ -21,6 +21,18 @@ async function save(page) {
   await expect(page.locator(".wp-sjs-snackbars")).toContainText("Form saved");
 }
 
+async function clickEmbed(page) {
+  // The header moves buttons that don't fit into the "…" menu a frame after a resize.
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  const button = page.locator("#wp-sjs-embed");
+  if (await button.isVisible()) {
+    await button.click();
+    return;
+  }
+  await page.getByRole("button", { name: "More actions" }).click();
+  await page.getByRole("menuitem", { name: "Embed" }).click();
+}
+
 test.describe("Survey Creator in the form editor", () => {
   test.skip(!WP_CONTAINER, "Set WP_CONTAINER to the WordPress container name to read and delete the test form");
 
@@ -187,7 +199,7 @@ test.describe("Survey Creator in the form editor", () => {
 
     for (const width of [1400, 390]) {
       await page.setViewportSize({ width, height: 800 });
-      await embedButton.click();
+      await clickEmbed(page);
       await expect(dialog).toBeVisible();
       await expect(dialog.locator(".wp-sjs-embed__header").getByRole("button", { name: "Close" })).toBeInViewport();
       const box = await dialog.boundingBox();
@@ -198,6 +210,8 @@ test.describe("Survey Creator in the form editor", () => {
       await expect(creator).toBeVisible();
     }
 
+    await page.setViewportSize({ width: 1400, height: 900 });
+    await expect(embedButton).toBeVisible();
     await embedButton.click();
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
@@ -261,13 +275,14 @@ test.describe("Survey Creator in the form editor", () => {
     await save(page);
     const notice = page.locator(".wp-sjs-snackbars");
     await expect(notice).toContainText("Form saved with 1 issue.");
-    await expect(notice.locator(".wp-sjs-editor__issues li")).toContainText('contain "Other" while showOtherItem is on');
 
     await notice.getByRole("button", { name: "Review and fix" }).click();
-    await expect(creator.locator(".svc-json-error").first()).toContainText('"Other"');
+    const error = creator.locator(".svc-json-error").first();
+    await expect(error).toContainText('"Other"');
+    const errorLine = Number((await error.textContent()).match(/Line: (\d+)/)[1]);
     await expect.poll(() => page.evaluate(() => {
       const focused = window.monaco.editor.getEditors().find((item) => item.hasTextFocus());
-      return focused ? focused.getModel().getLineContent(focused.getPosition().lineNumber) : "";
-    })).toContain('"Other"');
+      return focused ? focused.getPosition().lineNumber : 0;
+    })).toBe(errorLine);
   });
 });

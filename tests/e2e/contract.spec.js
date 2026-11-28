@@ -77,7 +77,7 @@ test.describe("extension contract of SurveyJS Forms", () => {
     await page.check(`input[name="result[]"][value="${entry}"]`);
     await page.selectOption("#bulk-action-selector-top", "contract_bulk");
     await page.click("#doaction");
-    await expect(page.locator(".wp-sjs-snackbar.is-success")).toContainText("1 result updated.");
+    await expect(page.locator(".wp-sjs-snackbar.is-success")).toContainText("1 entry updated.");
     expect(contract("state", formId).bulk).toEqual([entry]);
 
     await page.getByRole("link", { name: "Contract View" }).click();

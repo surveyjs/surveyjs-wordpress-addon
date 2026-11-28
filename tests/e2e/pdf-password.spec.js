@@ -42,9 +42,7 @@ function unzip(buffer) {
 }
 
 async function clickEntryPdf(page) {
-  const row = page.locator("#the-list tr").first();
-  await row.hover();
-  await row.locator(".wp-sjs-addon-pdf-entry").click();
+  await page.locator("#wp-sjs-entry-panel .wp-sjs-entry:not([hidden]) .wp-sjs-addon-pdf-entry").click();
 }
 
 async function download(page, click) {

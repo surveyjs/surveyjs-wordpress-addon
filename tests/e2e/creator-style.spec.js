@@ -5,7 +5,7 @@ const { test, expect } = require("@playwright/test");
 
 const WP_CONTAINER = process.env.WP_CONTAINER;
 const LIST_URL = "/wp-admin/admin.php?page=surveyjs-main-menu";
-const SETTINGS_URL = "/wp-admin/admin.php?page=surveyjs-settings";
+const SETTINGS_URL = "/wp-admin/admin.php?page=surveyjs-settings&tab=addon";
 const ADMIN_STYLE = "Match the WordPress admin style";
 
 function contract(...args) {
