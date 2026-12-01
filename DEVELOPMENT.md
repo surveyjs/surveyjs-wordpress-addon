@@ -419,13 +419,13 @@ Questions and values (`SurveyJS_Survey_Values`): `survey_questions( $json_array 
 
 ### Links to the add-on in SurveyJS Forms
 
-SurveyJS Forms links to the add-on (no installer) in three places: the "Get the Free Add-on" item at the end of the SurveyJS Forms menu, also shown as a button in the plugin header (`utm_medium=admin-menu`), a card on the Support page (`.wp-sjs-addon-upsell`), and a link under "Open in free UI Builder" in the form editor (`.wp-sjs-editor__addon-link`). All of them come from `SurveyJS_Upsell` (`upsell.php` in SurveyJS Forms); the URL is `surveyjs_site_url( SurveyJS_Upsell::PATH )` plus `utm_source=surveyjs-plugin&utm_medium=<admin-menu|getting-started|editor>&wp_admin_url=<admin_url()>`.
+SurveyJS Forms links to the add-on (no installer) in three places: the "Get the Free Add-on" item at the end of the SurveyJS Forms menu, also shown as a button in the plugin header (`utm_medium=admin-menu`), a card on the Support page (`.wp-sjs-addon-upsell`), and a "Get the free add-on" button above the JSON and a link on the empty form screen of the form editor (`.wp-sjs-editor__addon-link`). All of them come from `SurveyJS_Upsell` (`upsell.php` in SurveyJS Forms); the URL is `surveyjs_site_url( SurveyJS_Upsell::PATH )` plus `utm_source=surveyjs-plugin&utm_medium=<admin-menu|getting-started|editor>&wp_admin_url=<admin_url()>`.
 
 SurveyJS Forms hides the links when `SURVEYJS_ADDON_VERSION` is defined, so the add-on needs no code for this; keep defining that constant at file load.
 
 **`surveyjs_show_addon_upsell`** (filter) — `( bool $show )`, default `! defined( 'SURVEYJS_ADDON_VERSION' )`.
 
-**`surveyjs_site_url`** (filter) — `( string $site )`, default the `SURVEYJS_SITE_URL` constant or `https://surveyjs.io`. The add-on page (`/wordpress-addon`) and UI Builder (`/wordpress-ui-builder`) links are built from it; set it to a test site to test both.
+**`surveyjs_site_url`** (filter) — `( string $site )`, default the `SURVEYJS_SITE_URL` constant or `https://surveyjs.io`. The add-on page (`/wordpress-addon`) and UI Builder (`/wordpress/form-builder`) links are built from it; set it to a test site to test both.
 
 **`surveyjs_addon_package_url`** (filter) — `( string $url )`, default `https://cdn.surveyjs.io/wordpress/surveyjs-forms-addon.zip`. The zip that the add-on update downloads; set it to a test zip to test the update.
 
