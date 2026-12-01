@@ -31,13 +31,10 @@ WP-CLI: `wp plugin install surveyjs --activate && wp plugin install /path/to/sur
 
 ## Install with Composer
 
-The add-on is the Packagist package `surveyjs/surveyjs-forms-addon` (`type: wordpress-plugin`). It requires SurveyJS Forms as `wp-plugin/surveyjs` from [WP Packages](https://wp-packages.org/) (the WordPress.org mirror by Roots, used by Bedrock), so one command installs both plugins. Add WP Packages to your project's root `composer.json` (Composer doesn't read repositories from dependencies):
+The add-on is the Packagist package `surveyjs/surveyjs-forms-addon` (`type: wordpress-plugin`). It requires SurveyJS Forms as the Packagist package `surveyjs/surveyjs-forms`, so one command installs both plugins. Your project's root `composer.json` needs:
 
 ```json
 {
-  "repositories": [
-    { "type": "composer", "url": "https://repo.wp-packages.org", "only": ["wp-plugin/*", "wp-theme/*"] }
-  ],
   "extra": {
     "installer-paths": {
       "wp-content/plugins/{$name}/": ["type:wordpress-plugin"]
@@ -59,9 +56,9 @@ composer require surveyjs/surveyjs-forms-addon
 - Keep the folder names `surveyjs` and `surveyjs-forms-addon`: the add-on's `Requires Plugins: surveyjs` matches the folder name.
 - Activate both plugins in wp-admin or with `wp plugin activate surveyjs surveyjs-forms-addon`.
 - Update both plugins: `composer update surveyjs/surveyjs-forms-addon --with-dependencies`. The add-on sees that Composer manages it and doesn't update itself (see [Updates](#updates)).
-- Each add-on version requires exactly the same version of SurveyJS Forms, so Composer always installs a matching pair. A new add-on version is installable a few minutes after the same SurveyJS Forms version appears on WordPress.org; until then `composer update` keeps the current pair.
+- Each add-on version requires exactly the same version of SurveyJS Forms, so Composer always installs a matching pair. Both packages come from Packagist; no extra `repositories` are needed.
 - Don't update SurveyJS Forms in wp-admin on a Composer site: the add-on won't follow it there. Bedrock prevents this in production with `DISALLOW_FILE_MODS`.
-- Projects on WPackagist: keep `wpackagist.org` and add the WP Packages repository above for `wp-plugin/*`. Don't also require `wpackagist-plugin/surveyjs`: it is the same plugin under another name and would install into the same `surveyjs/` folder.
+- `surveyjs/surveyjs-forms` replaces `wp-plugin/surveyjs` (WP Packages) and `wpackagist-plugin/surveyjs` (WPackagist): they are the same plugin under other names. If your root `composer.json` already requires one of them, Composer swaps it for `surveyjs/surveyjs-forms` in the same `surveyjs/` folder; the line can be removed.
 - WordPress VIP doesn't run Composer on deploy: commit the installed `plugins/surveyjs/` and `plugins/surveyjs-forms-addon/`, or run `composer install` in CI and deploy the built branch (see [below](#vip)).
 
 <a id="vip"></a>
@@ -69,7 +66,16 @@ composer require surveyjs/surveyjs-forms-addon
 
 On WordPress VIP (and any site whose code is deployed from a git repository) plugins can't be installed, updated or deleted in wp-admin: they are committed to the repository. There are two ways to get SurveyJS Forms and SurveyJS Forms Add-on there:
 
-- **Composer** — see [Install with Composer](#install-with-composer), with `installer-paths` set to `plugins/{$name}/`. VIP doesn't run Composer on deploy, so commit the installed `plugins/surveyjs/` and `plugins/surveyjs-forms-addon/` or build them in CI. The Composer package has no loader: add the two lines from [Use your own plugin loader](#use-your-own-plugin-loader) to your `client-mu-plugins/plugin-loader.php`.
+- **Composer** — in the repository's `composer.json`:
+
+  ```json
+  {
+    "extra": { "installer-paths": { "plugins/{$name}/": ["type:wordpress-plugin"] } },
+    "config": { "allow-plugins": { "composer/installers": true } }
+  }
+  ```
+
+  Then `composer require surveyjs/surveyjs-forms-addon` installs both plugins into `plugins/surveyjs/` and `plugins/surveyjs-forms-addon/`. VIP doesn't run Composer on deploy, so commit these two folders or run `composer install --no-dev` in CI and deploy the built branch ([VIP: Using Composer](https://docs.wpvip.com/code-deployment/github-repository/composer/)). The plugins don't use `vendor/` at runtime, so it doesn't have to be committed. The Composer package has no loader: add the two lines from [Use your own plugin loader](#use-your-own-plugin-loader) to your `client-mu-plugins/plugin-loader.php`. Update: `composer update surveyjs/surveyjs-forms-addon --with-dependencies`.
 - **VIP archive** — `surveyjs-forms-vip-<version>.zip`, both plugins and a loader, laid out like a VIP repository:
 
   ```

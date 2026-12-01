@@ -20,8 +20,8 @@ function usage(message) {
 SurveyJS Forms for the VIP archive, one of:
   (default)            https://downloads.wordpress.org/plugin/surveyjs.<add-on version>.zip
   --base-zip <file|url> A zip with one top folder surveyjs/, as on wordpress.org.
-  --base-ref <rev>     src/trunk of the SurveyJS Forms repo at <rev>.
-  --base-worktree      src/trunk of the SurveyJS Forms repo working tree.
+  --base-ref <rev>     The SurveyJS Forms repo at <rev>, without export-ignore files (src/trunk on commits from before the move to the root).
+  --base-worktree      The SurveyJS Forms repo working tree, without export-ignore files.
   --base-repo <dir>    SurveyJS Forms repo for --base-ref/--base-worktree (default ../surveyjs-wordpress).`);
   process.exit(1);
 }
@@ -233,8 +233,9 @@ async function download(url) {
 async function baseEntries(options, version) {
   if (options.baseRef || options.baseWorktree) {
     const { treeish, label } = source(options.baseRepo, options.baseRef, options.baseWorktree);
-    const zip = archive(options.baseRepo, [treeish, "src/trunk"]);
-    return { entries: moved(readZip(zip), "src/trunk/", "plugins/surveyjs/"), label: `${options.baseRepo} ${label}` };
+    const legacy = git(options.baseRepo, ["ls-tree", "--name-only", treeish, "src/trunk"]).length > 0;
+    const zip = archive(options.baseRepo, ["--prefix=surveyjs/", legacy ? `${treeish}:src/trunk` : treeish]);
+    return { entries: moved(readZip(zip), "surveyjs/", "plugins/surveyjs/"), label: `${options.baseRepo} ${label}` };
   }
   const zipSource = options.baseZip || `https://downloads.wordpress.org/plugin/surveyjs.${version}.zip`;
   let zip;

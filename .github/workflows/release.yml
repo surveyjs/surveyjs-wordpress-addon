@@ -45,7 +45,7 @@ jobs:
           need() { grep -qF -- "$2" "$1" || { echo "::error file=$1::\"$2\" not found"; fail=1; }; }
           need surveyjs-forms-addon.php "'SURVEYJS_ADDON_MIN_BASE_VERSION', '$VERSION'"
           need surveyjs-forms-addon.php "'SURVEYJS_ADDON_LIBRARY_VERSION', '$VERSION'"
-          need composer.json "\"wp-plugin/surveyjs\": \"$VERSION\""
+          need composer.json "\"surveyjs/surveyjs-forms\": \"$VERSION\""
           for package in survey-core survey-creator-core survey-creator-js survey-js-ui; do
             need package.json "\"$package\": \"$VERSION\""
           done
@@ -56,6 +56,10 @@ jobs:
           fi
           if [ "$BASE_REF" = "$VERSION" ] && ! git ls-remote --exit-code --tags https://github.com/surveyjs/surveyjs-wordpress.git "refs/tags/$VERSION" > /dev/null; then
             echo "::error::SurveyJS Forms tag $VERSION does not exist yet: release SurveyJS Forms first, or pass base-ref for a dry run"
+            fail=1
+          fi
+          if [ "$PUBLISH" = true ] && ! curl -fsS "https://repo.packagist.org/p2/surveyjs/surveyjs-forms.json?t=$GITHUB_RUN_ID" | grep -qF "\"version\":\"$VERSION\""; then
+            echo "::error::surveyjs/surveyjs-forms $VERSION is not on Packagist yet: wait for the Packagist job of the SurveyJS Forms release"
             fail=1
           fi
           echo "base-ref=$BASE_REF" >> "$GITHUB_OUTPUT"

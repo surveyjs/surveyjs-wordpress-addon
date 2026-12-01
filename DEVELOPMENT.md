@@ -58,7 +58,7 @@ On WordPress VIP `wpcom_vip_load_plugin()` does not fire activation hooks, so th
 
 **No PHP libraries.** PDF encryption is the add-on's own code on PHP's openssl (see "PDF password").
 
-**survey-core and survey-js-ui are not copied.** They come from SurveyJS Forms (`src/trunk/libs/library/`, v3.2.8), so a page never loads two copies of the Form Library (SurveyJS Forms' editor and results pages already load it). They are still in `package.json` to pin the peer version. SurveyJS Forms and the add-on are released with the same version, equal to the SurveyJS library version; when they differ, everything keeps working and the version notice offers to update the older plugin (see "Updates"). When SurveyJS Forms updates the Form Library, update `package.json`, `SURVEYJS_ADDON_LIBRARY_VERSION`, run `npm install && npm run copy-libs`, and release both plugins together.
+**survey-core and survey-js-ui are not copied.** They come from SurveyJS Forms (`libs/library/`, v3.2.8), so a page never loads two copies of the Form Library (SurveyJS Forms' editor and results pages already load it). They are still in `package.json` to pin the peer version. SurveyJS Forms and the add-on are released with the same version, equal to the SurveyJS library version; when they differ, everything keeps working and the version notice offers to update the older plugin (see "Updates"). When SurveyJS Forms updates the Form Library, update `package.json`, `SURVEYJS_ADDON_LIBRARY_VERSION`, run `npm install && npm run copy-libs`, and release both plugins together.
 
 **Banner.** Creator, survey-pdf and survey-analytics depend on the script handle `surveyjs-forms-addon-license` (no file, depends on `SurveyJS_SurveyJS::CORE_SCRIPT`), whose inline script calls `Survey.setLicenseKey("embedded-wordpress")`. This value is not a license key: survey-core 3.2.8+ only stores it, and instead of the "developer license is required" text the libraries show "Powered by SurveyJS · White-label options" (link to `https://surveyjs.io/wordpress#white-label`): a small closable card in Creator and in Charts, a header line on every PDF page. There is no user-entered key. LICENSE.md (Part 2) allows this value only for running the libraries as part of the add-on.
 
@@ -222,9 +222,10 @@ The add-on is not on wordpress.org, so translate.wordpress.org gives it no langu
 
 User side: [README.md → Install with Composer](README.md#install-with-composer).
 
-- Check: `composer validate --no-check-lock` (e.g. `docker run --rm -v "$PWD:/app" composer:2 composer validate --no-check-lock`). Not `--strict`: the exact `wp-plugin/surveyjs` constraint is deliberate and is reported as a warning ("exact version constraints … should be avoided").
-- `composer.json` has no `version`: Packagist takes it from the git tag, so the tag (`3.2.8` or `v3.2.8`) must equal `Version:` in `surveyjs-forms-addon.php`. On each release bump the `wp-plugin/surveyjs` constraint in `composer.json` together with `SURVEYJS_ADDON_VERSION` and `SURVEYJS_ADDON_MIN_BASE_VERSION`.
+- Check: `composer validate --no-check-lock` (e.g. `docker run --rm -v "$PWD:/app" composer:2 composer validate --no-check-lock`). Not `--strict`: the exact `surveyjs/surveyjs-forms` constraint is deliberate and is reported as a warning ("exact version constraints … should be avoided").
+- `composer.json` has no `version`: Packagist takes it from the git tag, so the tag (`3.2.8` or `v3.2.8`) must equal `Version:` in `surveyjs-forms-addon.php`. On each release bump the `surveyjs/surveyjs-forms` constraint in `composer.json` together with `SURVEYJS_ADDON_VERSION` and `SURVEYJS_ADDON_MIN_BASE_VERSION`.
 - Packagist reads `composer.json` from the tag, and the installed files come from GitHub's archive of the tag, which honors `export-ignore` in `.gitattributes`: the Composer install has the same files as the Upload zip (no `composer.json`, `tests/`, `scripts/`, `package.json`). `--prefer-source` clones the whole repository instead.
+- SurveyJS Forms is the Packagist package `surveyjs/surveyjs-forms` from the root of `surveyjs/surveyjs-wordpress`; its release workflow waits until the version is on Packagist. Publish the add-on only after that: with `publish` on, the `verify` job of `release.yml` fails while `surveyjs/surveyjs-forms` of the same version is not on Packagist.
 - Packagist setup: the GitHub repository must be public, then submit it at https://packagist.org/packages/submit and keep the GitHub hook (Packagist's GitHub app or a webhook to `https://packagist.org/api/github`) so new tags appear automatically.
 
 ### Building the zips
@@ -235,11 +236,11 @@ User side: [README.md → Install with Composer](README.md#install-with-composer
 - `surveyjs-forms-vip-<version>.zip` — SurveyJS Forms in `plugins/surveyjs/`, the same add-on files in `plugins/surveyjs-forms-addon/`, and `vip/client-mu-plugins/surveyjs-forms.php` of the same ref as `client-mu-plugins/surveyjs-forms.php`;
 - `SHA256SUMS` for both.
 
-SurveyJS Forms for the VIP archive: by default the wordpress.org zip of the same version (`https://downloads.wordpress.org/plugin/surveyjs.<version>.zip`), so the archive has exactly the released SurveyJS Forms. Before SurveyJS Forms is on wordpress.org: `--base-ref <rev>` (`src/trunk` of `../surveyjs-wordpress` at that commit; `--base-repo <dir>` for another checkout), `--base-worktree`, or `--base-zip <file|url>`. `--worktree` builds the add-on from the working tree (uncommitted and untracked files, minus `.gitignore`) for local testing. The build stops when `Version`, `SURVEYJS_ADDON_VERSION` and `Stable tag` differ, when SurveyJS Forms is older than `SURVEYJS_ADDON_MIN_BASE_VERSION` or ships another SurveyJS library than `SURVEYJS_ADDON_LIBRARY_VERSION`, and when a development file ends up in the add-on zip. Release: `npm run build -- --ref <tag>` after SurveyJS Forms is published on wordpress.org.
+SurveyJS Forms for the VIP archive: by default the wordpress.org zip of the same version (`https://downloads.wordpress.org/plugin/surveyjs.<version>.zip`), so the archive has exactly the released SurveyJS Forms. Before SurveyJS Forms is on wordpress.org: `--base-ref <rev>` (`../surveyjs-wordpress` at that commit without its `export-ignore` files, or its `src/trunk` on commits from before the move to the root; `--base-repo <dir>` for another checkout), `--base-worktree`, or `--base-zip <file|url>`. `--worktree` builds the add-on from the working tree (uncommitted and untracked files, minus `.gitignore`) for local testing. The build stops when `Version`, `SURVEYJS_ADDON_VERSION` and `Stable tag` differ, when SurveyJS Forms is older than `SURVEYJS_ADDON_MIN_BASE_VERSION` or ships another SurveyJS library than `SURVEYJS_ADDON_LIBRARY_VERSION`, and when a development file ends up in the add-on zip. Release: `npm run build -- --ref <tag>` after SurveyJS Forms is published on wordpress.org.
 
 ## Developer: the extension contract in SurveyJS Forms
 
-Everything below is in SurveyJS Forms (`surveyjs-wordpress`, `src/trunk`). All hooks are generic; SurveyJS Forms behaves exactly as before when nothing hooks into them. A working example of every hook is `tests/e2e/fixtures/contract-mu-plugin.php` (used by `tests/e2e/contract.spec.js`).
+Everything below is in SurveyJS Forms (`surveyjs-wordpress`). All hooks are generic; SurveyJS Forms behaves exactly as before when nothing hooks into them. A working example of every hook is `tests/e2e/fixtures/contract-mu-plugin.php` (used by `tests/e2e/contract.spec.js`).
 
 ### Constants and helpers
 
@@ -418,7 +419,7 @@ Questions and values (`SurveyJS_Survey_Values`): `survey_questions( $json_array 
 
 ### Links to the add-on in SurveyJS Forms
 
-SurveyJS Forms links to the add-on (no installer) in three places: the "Get the Free Add-on" item at the end of the SurveyJS Forms menu, also shown as a button in the plugin header (`utm_medium=admin-menu`), a card on the Support page (`.wp-sjs-addon-upsell`), and a link under "Open in free UI Builder" in the form editor (`.wp-sjs-editor__addon-link`). All of them come from `SurveyJS_Upsell` (`src/trunk/upsell.php`); the URL is `surveyjs_site_url( SurveyJS_Upsell::PATH )` plus `utm_source=surveyjs-plugin&utm_medium=<admin-menu|getting-started|editor>&wp_admin_url=<admin_url()>`.
+SurveyJS Forms links to the add-on (no installer) in three places: the "Get the Free Add-on" item at the end of the SurveyJS Forms menu, also shown as a button in the plugin header (`utm_medium=admin-menu`), a card on the Support page (`.wp-sjs-addon-upsell`), and a link under "Open in free UI Builder" in the form editor (`.wp-sjs-editor__addon-link`). All of them come from `SurveyJS_Upsell` (`upsell.php` in SurveyJS Forms); the URL is `surveyjs_site_url( SurveyJS_Upsell::PATH )` plus `utm_source=surveyjs-plugin&utm_medium=<admin-menu|getting-started|editor>&wp_admin_url=<admin_url()>`.
 
 SurveyJS Forms hides the links when `SURVEYJS_ADDON_VERSION` is defined, so the add-on needs no code for this; keep defining that constant at file load.
 
@@ -505,5 +506,5 @@ The add-on (`includes/ai.php`) adds `surveyjs-forms-addon/get-settings` and `sur
 - Libraries: `npm install && npm run copy-libs`, commit `libs/`.
 - Tests: `npx playwright test --project=setup --project=e2e` (reads `../../demo/.env`; set `WP_CONTAINER=demo-wordpress-1` for the tests that run PHP in the container: the SurveyJS Forms-inactive notice and the contract tests). The first login after a container restart can time out — rerun.
 - Zip: `git archive --format=zip --prefix=surveyjs-forms-addon/ -o surveyjs-forms-addon.zip HEAD`.
-- Updates: test site http://localhost:9905 (`../../sandboxes/pro-update-test`, SurveyJS Forms and the add-on are copies in a Docker volume): `reset.sh` copies this working tree as an older add-on and offers a bumped SurveyJS Forms from `git/surveyjs-wordpress/src/trunk` as an update.
+- Updates: test site http://localhost:9905 (`../../sandboxes/pro-update-test`, SurveyJS Forms and the add-on are copies in a Docker volume): `reset.sh` copies this working tree as an older add-on and offers a bumped SurveyJS Forms from the `git/surveyjs-wordpress` working tree as an update.
 - Before release: `npm run make-pot`; Plugin Check and `phpcs --standard=WordPress-VIP-Go` must be clean.
