@@ -8,14 +8,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-27T16:18:23+00:00\n"
+"POT-Creation-Date: 2026-12-02T07:00:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: surveyjs-forms-addon\n"
 
 #. Plugin Name of the plugin
 #: surveyjs-forms-addon.php
-#: includes/settings.php:40
+#: includes/settings.php:41
 msgid "SurveyJS Forms Add-on"
 msgstr ""
 
@@ -27,7 +27,7 @@ msgstr ""
 
 #. Description of the plugin
 #: surveyjs-forms-addon.php
-#: includes/updater.php:64
+#: includes/updater.php:74
 msgid "Adds Survey Creator with the AI assistant, PDF export and analytics to SurveyJS Forms."
 msgstr ""
 
@@ -114,45 +114,49 @@ msgstr ""
 msgid "Analytics libraries are not available."
 msgstr ""
 
-#: includes/creator.php:82
+#: includes/creator.php:85
 msgid "Config"
 msgstr ""
 
-#: includes/creator.php:91
+#: includes/creator.php:94
 msgid "Loading Creator…"
 msgstr ""
 
-#: includes/creator.php:138
+#: includes/creator.php:145
 msgid "GDPR Agreement"
 msgstr ""
 
-#: includes/creator.php:139
+#: includes/creator.php:146
 msgid "A required consent checkbox with a link to your Privacy Policy page."
 msgstr ""
 
-#: includes/creator.php:140
+#: includes/creator.php:147
 msgid "Adaptive is on in the Theme tab of the form editor, so the form on your site uses your site's theme styles instead of this theme. Turn Adaptive off there to use this theme."
 msgstr ""
 
-#: includes/creator.php:141
+#: includes/creator.php:148
 #: includes/pdf.php:326
 msgid "Full screen"
 msgstr ""
 
-#: includes/creator.php:142
+#: includes/creator.php:149
 msgid "Exit full screen"
 msgstr ""
 
-#: includes/creator.php:143
+#: includes/creator.php:150
 msgid "Choose a file"
 msgstr ""
 
-#: includes/creator.php:144
+#: includes/creator.php:151
 msgid "Use this file"
 msgstr ""
 
-#: includes/creator.php:145
+#: includes/creator.php:152
 msgid "The file was not uploaded to the Media Library."
+msgstr ""
+
+#: includes/creator.php:153
+msgid "The JSON Editor tab that shows these issues is part of the Advanced preset. Choose Advanced in SurveyJS Forms > Settings > Add-on > Survey Creator preset to review them."
 msgstr ""
 
 #: includes/dashboard.php:38
@@ -887,107 +891,132 @@ msgstr ""
 msgid "Install SurveyJS Forms"
 msgstr ""
 
-#: includes/settings.php:41
+#: includes/settings.php:42
 msgid "Form editor"
 msgstr ""
 
-#: includes/settings.php:60
+#: includes/settings.php:43
+#: includes/settings.php:86
+msgid "Survey Creator preset"
+msgstr ""
+
+#: includes/settings.php:65
 msgid "Edit forms in Survey Creator"
 msgstr ""
 
-#: includes/settings.php:61
+#: includes/settings.php:66
 msgid "Turn off to edit forms the classic way, as in the free version: the Config tab (JSON editor) comes back instead of Survey Creator. Your forms stay as they are, and you can turn Creator on again at any time."
 msgstr ""
 
-#: includes/updater.php:65
+#: includes/settings.php:78
+msgid "Basic"
+msgstr ""
+
+#: includes/settings.php:79
+msgid "For simple forms: the most used question types, the Designer and Preview tabs, and only the main settings of each question."
+msgstr ""
+
+#: includes/settings.php:82
+msgid "Advanced"
+msgstr ""
+
+#: includes/settings.php:83
+msgid "All question types and settings, plus the Logic, JSON Editor and Translations tabs."
+msgstr ""
+
+#: includes/settings.php:97
+msgid "Changes only which tools Survey Creator shows. Your forms stay as they are: settings that Basic hides keep working on the site, and you can switch at any time."
+msgstr ""
+
+#: includes/updater.php:75
 msgid "SurveyJS Forms Add-on is released together with SurveyJS Forms and always has the same version."
 msgstr ""
 
-#: includes/updater.php:66
+#: includes/updater.php:76
 msgid "SurveyJS Forms Add-on on surveyjs.io"
 msgstr ""
 
-#: includes/updater.php:67
+#: includes/updater.php:77
 msgid "See the changelog on surveyjs.io"
 msgstr ""
 
-#: includes/updater.php:97
+#: includes/updater.php:107
 msgid "Or download it from surveyjs.io."
 msgstr ""
 
-#: includes/updater.php:97
-#: includes/updater.php:413
+#: includes/updater.php:107
+#: includes/updater.php:423
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: includes/updater.php:107
+#: includes/updater.php:117
 msgid "SurveyJS Forms Add-on will be updated to the same version automatically."
 msgstr ""
 
-#: includes/updater.php:109
+#: includes/updater.php:119
 msgid "SurveyJS Forms Add-on is installed with Composer and is not updated here: update both plugins with Composer instead."
 msgstr ""
 
 #. translators: %s: Composer command
-#: includes/updater.php:250
+#: includes/updater.php:260
 #, php-format
 msgid "Installed with Composer, so it doesn't update itself. Update both plugins with %s"
 msgstr ""
 
-#: includes/updater.php:301
+#: includes/updater.php:311
 msgid "Could not access the plugin files."
 msgstr ""
 
-#: includes/updater.php:309
+#: includes/updater.php:319
 msgid "Could not create a temporary file."
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: includes/updater.php:324
+#: includes/updater.php:334
 #, php-format
 msgid "surveyjs.io responded with HTTP %d."
 msgstr ""
 
-#: includes/updater.php:331
+#: includes/updater.php:341
 msgid "Sorry, you are not allowed to update plugins for this site."
 msgstr ""
 
-#: includes/updater.php:360
+#: includes/updater.php:370
 msgid "Please update SurveyJS Forms"
 msgstr ""
 
-#: includes/updater.php:361
+#: includes/updater.php:371
 msgid "SurveyJS Forms Add-on needs the latest SurveyJS Forms."
 msgstr ""
 
-#: includes/updater.php:362
+#: includes/updater.php:372
 msgid "Update SurveyJS Forms"
 msgstr ""
 
-#: includes/updater.php:370
+#: includes/updater.php:380
 msgid "Please update SurveyJS Forms Add-on"
 msgstr ""
 
-#: includes/updater.php:371
+#: includes/updater.php:381
 msgid "SurveyJS Forms Add-on is older than SurveyJS Forms."
 msgstr ""
 
-#: includes/updater.php:372
+#: includes/updater.php:382
 msgid "Update SurveyJS Forms Add-on"
 msgstr ""
 
 #. translators: %s: Composer command
-#: includes/updater.php:393
+#: includes/updater.php:403
 #, php-format
 msgid "SurveyJS Forms Add-on is installed with Composer. Update both plugins with %s"
 msgstr ""
 
 #. translators: %s: error message
-#: includes/updater.php:403
+#: includes/updater.php:413
 #, php-format
 msgid "The last update of SurveyJS Forms Add-on failed: %s"
 msgstr ""
 
-#: includes/updater.php:413
+#: includes/updater.php:423
 msgid "Download from surveyjs.io"
 msgstr ""

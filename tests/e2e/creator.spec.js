@@ -350,3 +350,53 @@ test.describe("Survey Creator in the form editor", () => {
     }
   });
 });
+
+test.describe("Survey Creator presets", () => {
+  test.skip(!WP_CONTAINER, "Set WP_CONTAINER to the WordPress container name to delete the test form");
+
+  async function setPreset(page, label) {
+    await page.goto("/wp-admin/admin.php?page=surveyjs-settings&tab=addon");
+    const radio = page.getByRole("radio", { name: new RegExp(`^${label}:`) });
+    if (!(await radio.isChecked())) {
+      const saved = page.waitForResponse(r => r.url().includes("/wp-admin/options.php") && r.request().method() === "POST");
+      await radio.check();
+      await saved;
+    }
+    await page.reload();
+    await expect(radio).toBeChecked();
+  }
+
+  test("Basic shows the Designer and Preview tabs and a short toolbox with GDPR, Advanced shows everything", async ({ page }) => {
+    let id = 0;
+    await setPreset(page, "Basic");
+    try {
+      await page.goto(LIST_URL);
+      await page.locator("#wpbody-content").getByRole("link", { name: "Add New Form" }).click();
+      await page.getByRole("button", { name: "Create blank form" }).click();
+      await expect(page).toHaveURL(/page=surveyjs_editor/);
+      id = Number(new URL(page.url()).searchParams.get("id"));
+
+      const creator = page.locator(".svc-creator");
+      const creatorTabs = creator.locator(".svc-tabbed-menu");
+      await expect(creatorTabs.getByText("Designer", { exact: true })).toBeVisible();
+      await expect(creatorTabs.getByText("Preview", { exact: true })).toBeVisible();
+      for (const tab of ["Logic", "JSON Editor", "Translations"]) {
+        await expect(creatorTabs.getByText(tab, { exact: true })).toHaveCount(0);
+      }
+      const tools = creator.locator(".svc-toolbox__tool");
+      await expect(tools.filter({ hasText: "GDPR Agreement" })).toHaveCount(1);
+      await expect(tools.filter({ hasText: "Ranking" })).toHaveCount(0);
+
+      await setPreset(page, "Advanced");
+      await page.goto(`/wp-admin/admin.php?page=surveyjs_editor&id=${id}`);
+      for (const tab of ["Designer", "Preview", "Logic", "JSON Editor", "Translations"]) {
+        await expect(creatorTabs.getByText(tab, { exact: true })).toBeVisible();
+      }
+      await expect(tools.filter({ hasText: "GDPR Agreement" })).toHaveCount(1);
+      await expect(tools.filter({ hasText: "Ranking" })).toHaveCount(1);
+    } finally {
+      await setPreset(page, "Advanced");
+      if (id) contract("cleanup", id);
+    }
+  });
+});

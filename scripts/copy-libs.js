@@ -6,7 +6,7 @@ const modules = path.join(root, "node_modules");
 const target = path.join(root, "libs");
 
 const FILES = {
-  "survey-creator-core": ["survey-creator-core.min.js", "survey-creator-core.min.css", "images", "LICENSE"],
+  "survey-creator-core": ["survey-creator-core.min.js", "survey-creator-core.min.css", "ui-presets/basic.min.js", "images", "LICENSE"],
   "survey-creator-js": ["survey-creator-js.min.js", "LICENSE"],
   "survey-pdf": ["survey.pdf.min.js", "layouts/spacious.min.js", "LICENSE"],
   "survey-analytics": [

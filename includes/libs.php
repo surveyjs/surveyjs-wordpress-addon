@@ -17,6 +17,7 @@ class SurveyJS_Addon_Libs {
         return array(
             'creator-core'        => array( 'survey-creator-core/survey-creator-core.min.js', array( self::LICENSE_HANDLE ) ),
             'creator'             => array( 'survey-creator-js/survey-creator-js.min.js', array( self::handle( 'creator-core' ), SurveyJS_SurveyJS::UI_SCRIPT ) ),
+            'creator-basic'       => array( 'survey-creator-core/basic.min.js', array() ),
             'jspdf'               => array( 'jspdf/jspdf.umd.min.js', array() ),
             'pdf'                 => array( 'survey-pdf/survey.pdf.min.js', array( self::LICENSE_HANDLE, self::handle( 'jspdf' ) ) ),
             'pdf-spacious'        => array( 'survey-pdf/spacious.min.js', array() ),

@@ -16,6 +16,9 @@
     const MONACO_TIMEOUT = 15000;
     const REVIEW_ATTEMPTS = 40;
     const REVIEW_RETRY_MS = 100;
+    const BASIC_EXTRA_PROPERTIES = { text: ["placeholder"], comment: ["placeholder"], dropdown: ["placeholder"] };
+    // The Restrictions tab already limits entries per respondent on the server; the survey's cookie limit would be a second, weaker one.
+    const BASIC_HIDDEN_PROPERTIES = { survey: ["cookieName"] };
     const DEFAULT_THEME = { themeName: "default", colorPalette: "light", isLight: true, cssVariables: {} };
     const CREATOR_LAYOUT = {
         "--sjs2-base-unit-size": "unit-size",
@@ -63,9 +66,9 @@
     }
 
     // The question is a plain boolean, so the form renders on the site without anything registered there.
-    function addGdprToolboxItem(instance) {
+    function gdprToolboxItem(instance) {
         const booleanItem = instance.toolbox.getItemByName("boolean");
-        instance.toolbox.addItem({
+        return {
             name: GDPR_NAME,
             title: labels.gdprAgreement,
             tooltip: labels.gdprHelp,
@@ -79,7 +82,43 @@
                 // A required boolean also accepts false (checked, then unchecked), so the validator demands true.
                 validators: [{ type: "expression", expression: `{${GDPR_NAME}} = true`, text: editor.config.gdpr.error }]
             }
+        };
+    }
+
+    function basicPreset(instance) {
+        const source = window.SurveyCreatorUIPreset && SurveyCreatorUIPreset.Basic ? SurveyCreatorUIPreset.Basic.default : null;
+        if (!source || !window.SurveyCreatorCore || !SurveyCreatorCore.UIPreset) return null;
+        const preset = JSON.parse(JSON.stringify(source));
+        const toolbox = preset.json.toolbox;
+        // The preset titles its own Date, Email and Phone Number items in English only.
+        toolbox.definition.forEach((item) => {
+            if (item.json && item.json.inputType) item.title = SurveyCreatorCore.getLocString("pv.inputType." + item.json.inputType, options.locale || null);
         });
+        // The preset replaces the whole toolbox, so the GDPR item has to be part of it.
+        toolbox.definition.push(gdprToolboxItem(instance));
+        const category = toolbox.categories.find((item) => item.items.includes("boolean"));
+        if (category) category.items.splice(category.items.indexOf("boolean") + 1, 0, GDPR_NAME);
+        else toolbox.categories.push({ category: "misc", items: [GDPR_NAME] });
+        const classes = preset.json.propertyGrid.definition.classes;
+        Object.keys(BASIC_EXTRA_PROPERTIES).forEach((name) => {
+            classes[name] = classes[name] || { properties: [] };
+            classes[name].properties.push(...BASIC_EXTRA_PROPERTIES[name]);
+        });
+        Object.keys(BASIC_HIDDEN_PROPERTIES).forEach((name) => {
+            if (!classes[name]) return;
+            classes[name].properties = classes[name].properties.filter((property) => !BASIC_HIDDEN_PROPERTIES[name].includes(property.name || property));
+        });
+        return preset;
+    }
+
+    function applyPreset(instance) {
+        const preset = options.preset === "basic" ? basicPreset(instance) : null;
+        if (preset) new SurveyCreatorCore.UIPreset(preset).applyTo(instance);
+        else instance.toolbox.addItem(gdprToolboxItem(instance));
+    }
+
+    function hasTab(name) {
+        return creator.tabs.some((tab) => tab.id === name);
     }
 
     function pushSurvey() {
@@ -193,6 +232,8 @@
             showCreatorThemeSettings: false,
             isAutoSave: true
         });
+        // A UI preset also sets Creator's language (English when it names none), so the admin language is set after it.
+        applyPreset(instance);
         if (options.locale) {
             instance.locale = options.locale;
         }
@@ -217,7 +258,6 @@
         instance.onSurveyInstanceCreated.add((sender, created) => {
             if (created.area === "preview-tab") created.survey.onUploadFiles.add((survey, upload) => keepFilesInBrowser(upload));
         });
-        addGdprToolboxItem(instance);
         applyAdminTheme(instance);
         // SurveyJS Forms counts the issues of a saved form itself; with Creator's lint options it counts what the JSON Editor tab shows.
         if (editor.setLintOptions && window.SurveyCreatorCore && SurveyCreatorCore.getCreatorLintOptions) {
@@ -236,6 +276,10 @@
     function reviewIssues(path, attempt = 0) {
         if (!creator) {
             if (attempt < REVIEW_ATTEMPTS) setTimeout(() => reviewIssues(path, attempt + 1), REVIEW_RETRY_MS);
+            return;
+        }
+        if (!hasTab("json")) {
+            creator.notify(labels.issuesInAdvanced, "info");
             return;
         }
         if (creator.activeTab !== "json") creator.switchTab("json");

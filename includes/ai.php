@@ -42,19 +42,24 @@ class SurveyJS_Addon_AI {
     public static function register() {
         SurveyJS_AI_Abilities::register_ability( 'surveyjs-forms-addon/get-settings', array(
             'label'            => __( 'Get SurveyJS Forms Add-on settings', 'surveyjs-forms-addon' ),
-            'description'      => 'Returns the site-wide settings of SurveyJS Forms Add-on: whether forms are edited in Survey Creator, and the color mode and the style of Survey Creator, Charts and Dashboard. PDF settings are per form: the addonPdf* keys of surveyjs-get-form-settings. ' . SurveyJS_AI_Abilities::DATA_NOTICE,
+            'description'      => 'Returns the site-wide settings of SurveyJS Forms Add-on: whether forms are edited in Survey Creator, its Basic or Advanced preset, and the color mode and the style of Survey Creator, Charts and Dashboard. PDF settings are per form: the addonPdf* keys of surveyjs-get-form-settings. ' . SurveyJS_AI_Abilities::DATA_NOTICE,
             'execute_callback' => array( __CLASS__, 'get_settings' ),
             'meta'             => array( 'annotations' => array( 'readonly' => true, 'destructive' => false, 'idempotent' => true ) ),
         ) );
         SurveyJS_AI_Abilities::register_ability( 'surveyjs-forms-addon/update-settings', array(
             'label'            => __( 'Update SurveyJS Forms Add-on settings', 'surveyjs-forms-addon' ),
-            'description'      => 'Changes how the form editor looks for site administrators: creator (edit forms in Survey Creator instead of the JSON editor), admin_theme (color mode), admin_style (match the WordPress admin style). Pass only the keys to change. These settings apply right away, not as a draft, and respondents see no difference.',
+            'description'      => 'Changes how the form editor looks for site administrators: creator (edit forms in Survey Creator instead of the JSON editor), creator_preset (Basic or Advanced Survey Creator), admin_theme (color mode), admin_style (match the WordPress admin style). Pass only the keys to change. These settings apply right away, not as a draft, and respondents see no difference.',
             'input_schema'     => array(
                 'type'       => 'object',
                 'properties' => array(
                     'creator'     => array(
                         'type'        => 'boolean',
                         'description' => 'true: edit forms in Survey Creator; false: the JSON editor of the free plugin.',
+                    ),
+                    'creator_preset' => array(
+                        'type'        => 'string',
+                        'enum'        => SurveyJS_Addon_Creator::PRESETS,
+                        'description' => 'basic: Survey Creator with the most used question types, the Designer and Preview tabs and the main settings only; advanced: all question types and settings, plus the Logic, JSON Editor and Translations tabs.',
                     ),
                     'admin_theme' => array(
                         'type'        => 'string',
@@ -76,9 +81,10 @@ class SurveyJS_Addon_AI {
     private static function settings_view() {
         $settings = SurveyJS_Addon_Settings::all();
         return array(
-            'creator'     => (bool) $settings['creator'],
-            'admin_theme' => (string) $settings['admin_theme'],
-            'admin_style' => (bool) $settings['admin_style'],
+            'creator'        => (bool) $settings['creator'],
+            'creator_preset' => SurveyJS_Addon_Settings::creator_preset(),
+            'admin_theme'    => (string) $settings['admin_theme'],
+            'admin_style'    => (bool) $settings['admin_style'],
         );
     }
 
@@ -91,8 +97,8 @@ class SurveyJS_Addon_AI {
 
     public static function update_settings( $input ) {
         $before = self::settings_view();
-        $values = array_intersect_key( is_array( $input ) ? $input : array(), array_flip( array( 'creator', 'admin_theme', 'admin_style' ) ) );
-        SurveyJS_Addon_Settings::update( SurveyJS_Addon_Settings::sanitize( array_merge( array_intersect_key( SurveyJS_Addon_Settings::all(), array_flip( array( 'creator', 'admin_style', 'admin_theme' ) ) ), $values ) ) );
+        $values = array_intersect_key( is_array( $input ) ? $input : array(), array_flip( array( 'creator', 'creator_preset', 'admin_theme', 'admin_style' ) ) );
+        SurveyJS_Addon_Settings::update( SurveyJS_Addon_Settings::sanitize( array_merge( array_intersect_key( SurveyJS_Addon_Settings::all(), array_flip( array( 'creator', 'creator_preset', 'admin_style', 'admin_theme' ) ) ), $values ) ) );
         $after = self::settings_view();
         return array(
             'changed'  => array_keys( array_diff_assoc( array_map( 'strval', $after ), array_map( 'strval', $before ) ) ),
@@ -106,7 +112,7 @@ class SurveyJS_Addon_AI {
             '',
             '## SurveyJS Forms Add-on (installed on this site)',
             '',
-            '- **Survey Creator**: the Config tab of the form editor is the visual Survey Creator (drag and drop, logic, translations, preview, full screen). Turn it off in SurveyJS Forms > Settings > Add-on to get the JSON editor back.',
+            '- **Survey Creator**: the Config tab of the form editor is the visual Survey Creator (drag and drop, logic, translations, preview, full screen). In SurveyJS Forms > Settings > Add-on, choose the Basic preset (most used question types and main settings only) or Advanced (everything), or turn Creator off to get the JSON editor back.',
             '- **Charts**: charts for every question with a date range filter, on the Entries screen of a form (Charts view).',
             '- **Dashboard** (SurveyJS Forms > Dashboard): entries across all forms over time, latest entries and counts per form.',
             '- **PDF tab** of the form editor: page size, orientation, fonts, colors, logo, header, footer, watermark and a live preview; a Download PDF button for respondents; the PDF of the entry attached to the email notification or the auto-reply; {pdf_link} and {pdf_url} tags in emails; password protection. Download entry PDFs from the Entries screen (one entry or Bulk actions > Export PDF) and the blank form as a fillable PDF.',

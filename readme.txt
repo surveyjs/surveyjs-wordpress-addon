@@ -14,7 +14,7 @@ Adds Survey Creator with the AI assistant, PDF export and analytics to SurveyJS 
 
 SurveyJS Forms Add-on is an add-on for the free SurveyJS Forms plugin. SurveyJS Forms keeps your forms and entries; the add-on adds features on top of them.
 
-Survey Creator: build forms visually right in the form editor — drag & drop designer, logic, translations, JSON editor and preview, with a full-screen mode. A GDPR Agreement question in the toolbox. Images come from your Media Library. Survey Creator matches the WordPress admin style — admin colors, font size, input fields and compact sizes; turn off "Match the WordPress admin style" in SurveyJS Forms > Settings > Add-on to use the default SurveyJS look.
+Survey Creator: build forms visually right in the form editor — drag & drop designer, logic, translations, JSON editor and preview, with a full-screen mode. Two presets in SurveyJS Forms > Settings > Add-on: Basic (the most used question types, Designer and Preview, the main settings only) for simple forms, and Advanced (everything). A GDPR Agreement question in the toolbox. Images come from your Media Library. Survey Creator matches the WordPress admin style — admin colors, font size, input fields and compact sizes; turn off "Match the WordPress admin style" in SurveyJS Forms > Settings > Add-on to use the default SurveyJS look.
 
 * Charts: charts for every question of a form, with a date range filter, on the form's Entries page.
 
@@ -35,7 +35,7 @@ Survey Creator: build forms visually right in the form editor — drag & drop de
 When the AI connection of SurveyJS Forms is on (SurveyJS Forms > Settings > AI MCP), the add-on adds to it:
 
 * PDF settings of each form (page size, fonts, colors, header, footer, watermark, Download PDF button, PDF in emails and others): the AI app changes them like other form settings, as a draft that you review and save in the form editor. The form editor warns when the AI changed PDF attachments or PDF links in emails.
-* The add-on's admin settings: Survey Creator on or off, its color mode and style. They change only the WordPress admin and apply right away.
+* The add-on's admin settings: Survey Creator on or off, its Basic or Advanced preset, color mode and style. They change only the WordPress admin and apply right away.
 
 The add-on sends nothing to external services for this.
 
@@ -74,7 +74,7 @@ The third-party libraries and fonts keep their own licenses (MIT, SIL Open Font 
 
 = 3.2.8 =
 * Plugin skeleton.
-* Survey Creator in the form editor.
+* Survey Creator in the form editor, with a Basic preset for simple forms and the full Advanced one.
 * Charts on the Entries page.
 * Dashboard across all forms.
 * PDF export of entries and blank forms.

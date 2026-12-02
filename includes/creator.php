@@ -8,6 +8,9 @@ class SurveyJS_Addon_Creator {
     const LOCALE_HANDLE = 'surveyjs-forms-addon-creator-i18n';
     const FULLSCREEN_HANDLE = 'surveyjs-forms-addon-creator-fullscreen';
     const FULLSCREEN_KEY = 'surveyjs-forms-addon-editor-fullscreen';
+    const PRESET_BASIC = 'basic';
+    const PRESET_ADVANCED = 'advanced';
+    const PRESETS = array( self::PRESET_BASIC, self::PRESET_ADVANCED );
 
     // WordPress language or locale => array( file name in libs/survey-creator-core/i18n, Creator locale code ).
     const LOCALES = array(
@@ -109,6 +112,9 @@ class SurveyJS_Addon_Creator {
             wp_enqueue_script( self::LOCALE_HANDLE, plugins_url( 'libs/survey-creator-core/i18n/' . $locale[0] . '.min.js', SURVEYJS_ADDON_FILE ), array( SurveyJS_Addon_Libs::handle( 'creator-core' ) ), SURVEYJS_ADDON_VERSION, true );
             $deps[] = self::LOCALE_HANDLE;
         }
+        if ( self::PRESET_BASIC === SurveyJS_Addon_Settings::creator_preset() ) {
+            $deps[] = SurveyJS_Addon_Libs::handle( 'creator-basic' );
+        }
         wp_enqueue_script( self::HANDLE, self::asset_url( 'creator.js' ), $deps, self::asset_version( 'creator.js' ), true );
         wp_add_inline_script( self::HANDLE, 'window.surveyjsAddonCreator = ' . wp_json_encode( self::config( $locale ? $locale[1] : '' ) ) . ';', 'before' );
     }
@@ -131,6 +137,7 @@ class SurveyJS_Addon_Creator {
         return array(
             'tab'        => self::TAB,
             'locale'     => $locale,
+            'preset'     => SurveyJS_Addon_Settings::creator_preset(),
             'adminStyle' => $admin_style,
             // Creator ships only its default light theme; its default dark look is SurveyJS Forms' "default-dark" preset.
             'darkTheme'  => $admin_style ? null : ( SurveyJS_Themes::presets()['default-dark'] ?? null ),
@@ -143,6 +150,7 @@ class SurveyJS_Addon_Creator {
                 'mediaTitle'       => __( 'Choose a file', 'surveyjs-forms-addon' ),
                 'mediaButton'      => __( 'Use this file', 'surveyjs-forms-addon' ),
                 'uploadFailed'     => __( 'The file was not uploaded to the Media Library.', 'surveyjs-forms-addon' ),
+                'issuesInAdvanced' => __( 'The JSON Editor tab that shows these issues is part of the Advanced preset. Choose Advanced in SurveyJS Forms > Settings > Add-on > Survey Creator preset to review them.', 'surveyjs-forms-addon' ),
             ),
         );
     }
