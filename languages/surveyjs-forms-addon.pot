@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: SurveyJS Forms Add-on 3.2.8\n"
-"Report-Msgid-Bugs-To: https://surveyjs.io/wordpress-addon\n"
+"Report-Msgid-Bugs-To: https://surveyjs.io/wordpress\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"

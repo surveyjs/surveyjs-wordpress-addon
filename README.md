@@ -8,7 +8,7 @@ SurveyJS Forms Add-on is an add-on for the free [SurveyJS Forms](https://wordpre
 
 With the AI connection of SurveyJS Forms on (SurveyJS Forms > Settings > AI MCP), AI apps such as Claude Code or Cursor also change the add-on's per-form PDF settings (as a draft, like all AI changes) and the add-on admin settings (Survey Creator on or off, its Basic or Advanced preset, color mode, style; applied right away).
 
-The add-on is distributed from [surveyjs.io](https://surveyjs.io/wordpress-addon) and as the Composer package `surveyjs/surveyjs-forms-addon`; it is not in the WordPress.org directory.
+The add-on is distributed from [surveyjs.io](https://surveyjs.io/wordpress) and as the Composer package `surveyjs/surveyjs-forms-addon`; it is not in the WordPress.org directory.
 
 **Requirements:** WordPress 6.5+, PHP 8.2+, and SurveyJS Forms of the same version as the add-on. Both plugins are released together with the same version number (the add-on 3.2.8 works with SurveyJS Forms 3.2.8).
 
@@ -20,7 +20,7 @@ The add-on is distributed from [surveyjs.io](https://surveyjs.io/wordpress-addon
 ## Install from the zip
 
 1. Install and activate SurveyJS Forms: Plugins → Add New Plugin → search for "SurveyJS Forms".
-2. Download the SurveyJS Forms Add-on zip from https://surveyjs.io/wordpress-addon.
+2. Download the SurveyJS Forms Add-on zip from https://surveyjs.io/wordpress.
 3. Plugins → Add New Plugin → Upload Plugin → choose the zip → Install Now → Activate Plugin.
 
 If you uploaded the add-on before SurveyJS Forms, WordPress doesn't let you activate it yet: in the add-on's row on the Plugins screen, follow "Requires: SurveyJS Forms" → Install Now → Activate, then activate the add-on.
@@ -86,7 +86,7 @@ On WordPress VIP (and any site whose code is deployed from a git repository) plu
 
 ### Install from the VIP archive
 
-1. Download `surveyjs-forms-vip-<version>.zip` from https://surveyjs.io/wordpress-addon.
+1. Download `surveyjs-forms-vip-<version>.zip` from https://surveyjs.io/wordpress.
 2. Unzip it into the root of your VIP repository (the one created from [vip-go-skeleton](https://github.com/Automattic/vip-go-skeleton)), so the files land in the existing `plugins/` and `client-mu-plugins/` folders. Keep the folder names `surveyjs` and `surveyjs-forms-addon`.
 3. Commit, open a pull request and merge it. VIP deploys the branch as usual.
 4. Open wp-admin → Plugins. You should see:

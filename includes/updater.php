@@ -291,7 +291,7 @@ JS
     }
 
     public static function download_page_url() {
-        return self::site_url() . '/wordpress-addon';
+        return self::site_url() . '/wordpress';
     }
 
     public static function update() {

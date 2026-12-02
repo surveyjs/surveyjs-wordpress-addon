@@ -7,7 +7,7 @@ Version: 3.2.8
 Requires at least: 6.5
 Requires PHP: 8.2
 Requires Plugins: surveyjs
-Update URI: https://surveyjs.io/wordpress-addon
+Update URI: https://surveyjs.io/wordpress
 Author: Devsoft Baltic OÜ
 Author URI: https://surveyjs.io/
 License: GPLv2 or later
