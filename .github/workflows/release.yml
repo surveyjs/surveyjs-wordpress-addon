@@ -10,11 +10,7 @@ on:
         description: SurveyJS Forms ref to build and test against; empty = SurveyJS Forms tag with the same version (required to publish)
         required: false
       publish:
-        description: Publish the GitHub release (creates the tag, Packagist picks it up) and upload the zips to cdn.surveyjs.io; each step waits for approval
-        type: boolean
-        default: false
-      cdn-only:
-        description: Test the cdn.surveyjs.io upload alone; the GitHub release and Packagist stay a dry run
+        description: Publish the GitHub release (creates the tag, Packagist picks it up); each step waits for approval. The zips go to cdn.surveyjs.io on every run, after the "cdn" environment approval
         type: boolean
         default: false
 
@@ -27,7 +23,7 @@ permissions:
 
 env:
   VERSION: ${{ inputs.version }}
-  PUBLISH: ${{ inputs.publish && !inputs.cdn-only && vars.RELEASE_PUBLISH_ENABLED == 'true' }}
+  PUBLISH: ${{ inputs.publish && vars.RELEASE_PUBLISH_ENABLED == 'true' }}
 
 jobs:
   verify:
@@ -84,12 +80,12 @@ jobs:
     uses: surveyjs/surveyjs-wordpress/.github/workflows/github-release.yml@master
     with:
       version: ${{ inputs.version }}
-      publish: ${{ inputs.publish && !inputs.cdn-only && vars.RELEASE_PUBLISH_ENABLED == 'true' }}
+      publish: ${{ inputs.publish && vars.RELEASE_PUBLISH_ENABLED == 'true' }}
 
   cdn:
     name: Upload zips to cdn.surveyjs.io
-    needs: github-release
-    if: inputs.cdn-only || (inputs.publish && vars.RELEASE_PUBLISH_ENABLED == 'true')
+    needs: [ci, github-release]
+    if: ${{ !cancelled() && needs.ci.result == 'success' && needs.github-release.result != 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions: {}
@@ -119,7 +115,7 @@ jobs:
   packagist:
     name: Packagist
     needs: github-release
-    if: inputs.publish && !inputs.cdn-only && vars.RELEASE_PUBLISH_ENABLED == 'true'
+    if: inputs.publish && vars.RELEASE_PUBLISH_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     environment: packagist
