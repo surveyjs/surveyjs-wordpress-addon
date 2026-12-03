@@ -13,6 +13,10 @@ on:
         description: Publish the GitHub release (creates the tag, Packagist picks it up) and upload the zips to cdn.surveyjs.io; each step waits for approval
         type: boolean
         default: false
+      cdn-only:
+        description: Test the cdn.surveyjs.io upload alone; the GitHub release and Packagist stay a dry run
+        type: boolean
+        default: false
 
 concurrency:
   group: release-${{ github.repository }}
@@ -23,7 +27,7 @@ permissions:
 
 env:
   VERSION: ${{ inputs.version }}
-  PUBLISH: ${{ inputs.publish && vars.RELEASE_PUBLISH_ENABLED == 'true' }}
+  PUBLISH: ${{ inputs.publish && !inputs.cdn-only && vars.RELEASE_PUBLISH_ENABLED == 'true' }}
 
 jobs:
   verify:
@@ -81,54 +85,42 @@ jobs:
     uses: surveyjs/surveyjs-wordpress/.github/workflows/github-release.yml@base-pro-split
     with:
       version: ${{ inputs.version }}
-      publish: ${{ inputs.publish && vars.RELEASE_PUBLISH_ENABLED == 'true' }}
+      publish: ${{ inputs.publish && !inputs.cdn-only && vars.RELEASE_PUBLISH_ENABLED == 'true' }}
 
   cdn:
     name: Upload zips to cdn.surveyjs.io
     needs: github-release
-    if: inputs.publish && vars.RELEASE_PUBLISH_ENABLED == 'true'
+    if: inputs.cdn-only || (inputs.publish && vars.RELEASE_PUBLISH_ENABLED == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    permissions:
-      id-token: write
+    permissions: {}
     environment:
       name: cdn
       url: https://cdn.surveyjs.io/${{ vars.AZURE_BLOB_CONTAINER || 'wordpress' }}/surveyjs-forms-addon.zip
     env:
-      STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT || 'surveyjsdocsstorage' }}
+      AZURE_STORAGE_CONNECTION_STRING: ${{ secrets.AZURE_CONNECTION_STRING }}
       CONTAINER: ${{ vars.AZURE_BLOB_CONTAINER || 'wordpress' }}
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: plugin
           path: ${{ runner.temp }}/dist
-      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
-        with:
-          client-id: ${{ vars.AZURE_CLIENT_ID }}
-          tenant-id: ${{ vars.AZURE_TENANT_ID }}
-          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
       - working-directory: ${{ runner.temp }}/dist
         run: |
           upload() {
-            az storage blob upload --auth-mode login --account-name "$STORAGE_ACCOUNT" --container-name "$CONTAINER" \
-              --file "$1" --name "$2" --content-type application/zip --overwrite --only-show-errors
+            az storage blob upload --container-name "$CONTAINER" \
+              --file "$1" --name "$2" --content-type application/zip --content-cache-control no-cache \
+              --overwrite --only-show-errors
           }
           upload "surveyjs-forms-addon-$VERSION.zip" "surveyjs-forms-addon-$VERSION.zip"
           upload "surveyjs-forms-vip-$VERSION.zip" "surveyjs-forms-vip-$VERSION.zip"
           upload "surveyjs-forms-addon-$VERSION.zip" surveyjs-forms-addon.zip
           upload "surveyjs-forms-vip-$VERSION.zip" surveyjs-forms-vip.zip
-      - run: |
-          az afd endpoint purge \
-            --resource-group "${{ vars.AZURE_FRONT_DOOR_RESOURCE_GROUP || 'SurveyJS' }}" \
-            --profile-name "${{ vars.AZURE_FRONT_DOOR_PROFILE || 'surveyjs-docs' }}" \
-            --endpoint-name "${{ vars.AZURE_FRONT_DOOR_ENDPOINT || 'surveyjs-docs-cdn' }}" \
-            --domains cdn.surveyjs.io \
-            --content-paths "/$CONTAINER/surveyjs-forms-addon.zip" "/$CONTAINER/surveyjs-forms-vip.zip"
 
   packagist:
     name: Packagist
     needs: github-release
-    if: inputs.publish && vars.RELEASE_PUBLISH_ENABLED == 'true'
+    if: inputs.publish && !inputs.cdn-only && vars.RELEASE_PUBLISH_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     environment: packagist
