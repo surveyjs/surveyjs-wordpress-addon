@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [master, base-pro-split]
+    branches: [main]
   workflow_dispatch:
     inputs:
       base-ref:
@@ -38,7 +38,7 @@ jobs:
         env:
           INPUT_BASE_REF: ${{ inputs.base-ref }}
           BRANCH: ${{ github.head_ref || github.ref_name }}
-          FALLBACK: ${{ vars.NEIGHBOR_FALLBACK_REF || 'base-pro-split' }}
+          FALLBACK: ${{ vars.NEIGHBOR_FALLBACK_REF || 'master' }}
         run: |
           ref="$INPUT_BASE_REF"
           if [ -z "$ref" ]; then
@@ -93,7 +93,7 @@ jobs:
   checks:
     name: Checks
     needs: build
-    uses: surveyjs/surveyjs-wordpress/.github/workflows/checks.yml@base-pro-split
+    uses: surveyjs/surveyjs-wordpress/.github/workflows/checks.yml@master
     with:
       php-paths: dist/surveyjs-forms-addon dist/vip/client-mu-plugins
       plugin-check-dir: dist/surveyjs-forms-addon

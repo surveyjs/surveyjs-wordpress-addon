@@ -82,7 +82,7 @@ jobs:
     needs: ci
     permissions:
       contents: write
-    uses: surveyjs/surveyjs-wordpress/.github/workflows/github-release.yml@base-pro-split
+    uses: surveyjs/surveyjs-wordpress/.github/workflows/github-release.yml@master
     with:
       version: ${{ inputs.version }}
       publish: ${{ inputs.publish && !inputs.cdn-only && vars.RELEASE_PUBLISH_ENABLED == 'true' }}
