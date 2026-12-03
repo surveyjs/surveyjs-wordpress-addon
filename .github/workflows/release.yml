@@ -9,10 +9,6 @@ on:
       base-ref:
         description: SurveyJS Forms ref to build and test against; empty = SurveyJS Forms tag with the same version (required to publish)
         required: false
-      publish:
-        description: Publish the GitHub release (creates the tag, Packagist picks it up); each step waits for approval. The zips go to cdn.surveyjs.io on every run, after the "cdn" environment approval
-        type: boolean
-        default: false
 
 concurrency:
   group: release-${{ github.repository }}
@@ -23,7 +19,8 @@ permissions:
 
 env:
   VERSION: ${{ inputs.version }}
-  PUBLISH: ${{ inputs.publish && vars.RELEASE_PUBLISH_ENABLED == 'true' }}
+  # Dry run until the test release runs pass: then set PUBLISH, publish and `if:` of packagist to true.
+  PUBLISH: false
 
 jobs:
   verify:
@@ -80,7 +77,7 @@ jobs:
     uses: surveyjs/surveyjs-wordpress/.github/workflows/github-release.yml@master
     with:
       version: ${{ inputs.version }}
-      publish: ${{ inputs.publish && vars.RELEASE_PUBLISH_ENABLED == 'true' }}
+      publish: false
 
   cdn:
     name: Upload zips to cdn.surveyjs.io
@@ -115,7 +112,7 @@ jobs:
   packagist:
     name: Packagist
     needs: github-release
-    if: inputs.publish && vars.RELEASE_PUBLISH_ENABLED == 'true'
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 25
     environment: packagist
