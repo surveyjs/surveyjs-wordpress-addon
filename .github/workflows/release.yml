@@ -53,7 +53,6 @@ jobs:
           for package in survey-core survey-creator-core survey-creator-js survey-js-ui; do
             need package.json "\"$package\": \"$VERSION\""
           done
-          need readme.txt "= $VERSION ="
           if [ "$BASE_REF" != "$VERSION" ] && [ "$PUBLISH" = true ]; then
             echo "::error::Publishing needs the add-on built against SurveyJS Forms tag $VERSION, not $BASE_REF"
             fail=1

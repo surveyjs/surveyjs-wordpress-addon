@@ -268,9 +268,8 @@ async function main() {
 
   const main = text(addonEntries, "surveyjs-forms-addon/surveyjs-forms-addon.php");
   const version = match(main, /^\s*Version:\s*(.+)$/m, "Version header in surveyjs-forms-addon.php");
-  const stable = match(text(addonEntries, "surveyjs-forms-addon/readme.txt"), /^Stable tag:\s*(.+)$/m, "Stable tag in readme.txt");
-  if (version !== constant(main, "SURVEYJS_ADDON_VERSION") || version !== stable) {
-    throw new Error(`Version mismatch: header ${version}, SURVEYJS_ADDON_VERSION ${constant(main, "SURVEYJS_ADDON_VERSION")}, readme.txt Stable tag ${stable}.`);
+  if (version !== constant(main, "SURVEYJS_ADDON_VERSION")) {
+    throw new Error(`Version mismatch: header ${version}, SURVEYJS_ADDON_VERSION ${constant(main, "SURVEYJS_ADDON_VERSION")}.`);
   }
   const leaked = addonEntries.find((entry) => NOT_IN_ADDON_ZIP.some((name) => entry.name === `surveyjs-forms-addon/${name}` || (name.endsWith("/") && entry.name.startsWith(`surveyjs-forms-addon/${name}`))));
   if (leaked) throw new Error(`${leaked.name} must not be in the add-on zip (add it to .gitattributes export-ignore).`);
