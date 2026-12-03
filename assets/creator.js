@@ -19,6 +19,8 @@
     const BASIC_EXTRA_PROPERTIES = { text: ["placeholder"], comment: ["placeholder"], dropdown: ["placeholder"] };
     // The Restrictions tab already limits entries per respondent on the server; the survey's cookie limit would be a second, weaker one.
     const BASIC_HIDDEN_PROPERTIES = { survey: ["cookieName"] };
+    // SurveyJS Forms decides how file and signature answers are stored (files always go to the site), so Creator doesn't offer it.
+    const HIDDEN_PROPERTIES = ["storeDataAsText"];
     const DEFAULT_THEME = { themeName: "default", colorPalette: "light", isLight: true, cssVariables: {} };
     const CREATOR_LAYOUT = {
         "--sjs2-base-unit-size": "unit-size",
@@ -255,6 +257,9 @@
             instance.onOpenFileChooser.add((sender, chooser) => chooseMedia(chooser));
         }
         instance.onUploadFile.add((sender, upload) => uploadFile(upload));
+        instance.onPropertyShowing.add((sender, property) => {
+            if (HIDDEN_PROPERTIES.includes(property.property.name)) property.show = false;
+        });
         instance.onSurveyInstanceCreated.add((sender, created) => {
             if (created.area === "preview-tab") created.survey.onUploadFiles.add((survey, upload) => keepFilesInBrowser(upload));
         });

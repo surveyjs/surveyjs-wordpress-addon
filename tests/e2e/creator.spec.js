@@ -158,16 +158,19 @@ test.describe("Survey Creator in the form editor", () => {
     }
   });
 
-  test("hides the setting that stores files as text for a file question", async ({ page }) => {
-    test.skip(!formId, "Needs the form from the previous test");
-    await page.goto(`/wp-admin/admin.php?page=surveyjs_editor&id=${formId}`);
-    const creator = page.locator(".svc-creator");
-    await expect(creator).toBeVisible();
-    await creator.locator(".svc-toolbox__tool", { hasText: "File Upload" }).locator(".svc-toolbox__item").click();
-    const grid = creator.locator(".svc-side-bar");
-    await expect(grid.getByText("Wait for upload to complete")).toBeVisible();
-    await expect(grid.getByText("Store file content in JSON result as text")).toHaveCount(0);
-  });
+  for (const [tool, type] of [["File Upload", "file"], ["Signature", "signaturepad"]]) {
+    test(`hides the setting that stores data as text for a ${type} question`, async ({ page }) => {
+      test.skip(!formId, "Needs the form from the previous test");
+      await page.goto(`/wp-admin/admin.php?page=surveyjs_editor&id=${formId}`);
+      const creator = page.locator(".svc-creator");
+      await expect(creator).toBeVisible();
+      await creator.locator(".svc-toolbox__tool", { hasText: tool }).locator(".svc-toolbox__item").click();
+      const grid = creator.locator(".svc-side-bar");
+      await expect(grid.getByText("Wait for upload to complete")).toBeVisible();
+      await expect(grid.locator('[data-name="storeDataAsText"]')).toHaveCount(0);
+      await expect(grid.getByText("Store file content in JSON result as text")).toHaveCount(0);
+    });
+  }
 
   test("opens full screen by default and remembers when it is turned off", async ({ page }) => {
     test.skip(!formId, "Needs the form from the previous test");
