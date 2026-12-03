@@ -8,9 +8,9 @@ const ROOT = "/var/www/html";
 const PLUGINS_URL = "/wp-admin/plugins.php";
 const ADDON_ROW = 'tr[data-plugin="surveyjs-forms-addon/surveyjs-forms-addon.php"]';
 const BASE_UPDATE_ROW = '#surveyjs-update';
-const COMPOSER_JSON = JSON.stringify({ require: { "surveyjs/surveyjs-forms-addon": "3.2.8" } });
+const COMPOSER_JSON = JSON.stringify({ require: { "surveyjs/surveyjs-forms-addon": "3.0.0" } });
 const installedJson = installPath => JSON.stringify({
-  packages: [{ name: "surveyjs/surveyjs-forms-addon", version: "3.2.8", type: "wordpress-plugin", "install-path": installPath }],
+  packages: [{ name: "surveyjs/surveyjs-forms-addon", version: "3.0.0", type: "wordpress-plugin", "install-path": installPath }],
   dev: true,
   "dev-package-names": []
 });

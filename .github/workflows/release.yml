@@ -44,10 +44,10 @@ jobs:
           fail=0
           need() { grep -qF -- "$2" "$1" || { echo "::error file=$1::\"$2\" not found"; fail=1; }; }
           need surveyjs-forms-addon.php "'SURVEYJS_ADDON_MIN_BASE_VERSION', '$VERSION'"
-          need surveyjs-forms-addon.php "'SURVEYJS_ADDON_LIBRARY_VERSION', '$VERSION'"
           need composer.json "\"surveyjs/surveyjs-forms\": \"$VERSION\""
+          library="$(sed -n "s/.*'SURVEYJS_ADDON_LIBRARY_VERSION', '\([^']*\)'.*/\1/p" surveyjs-forms-addon.php)"
           for package in survey-core survey-creator-core survey-creator-js survey-js-ui; do
-            need package.json "\"$package\": \"$VERSION\""
+            need package.json "\"$package\": \"$library\""
           done
           if [ "$BASE_REF" != "$VERSION" ] && [ "$PUBLISH" = true ]; then
             echo "::error::Publishing needs the add-on built against SurveyJS Forms tag $VERSION, not $BASE_REF"

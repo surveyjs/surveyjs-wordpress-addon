@@ -14,6 +14,6 @@
     "require": {
         "php": ">=8.2",
         "composer/installers": "^1.0 || ^2.0",
-        "surveyjs/surveyjs-forms": "3.2.8"
+        "surveyjs/surveyjs-forms": "3.0.0"
     }
 }
