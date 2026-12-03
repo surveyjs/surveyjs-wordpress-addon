@@ -2,13 +2,6 @@ name: Release
 
 on:
   workflow_dispatch:
-    inputs:
-      version:
-        description: Version to release, x.y.z (the tag is created after the checks)
-        required: true
-      base-ref:
-        description: SurveyJS Forms ref to build and test against; empty = SurveyJS Forms tag with the same version (required to publish)
-        required: false
 
 concurrency:
   group: release-${{ github.repository }}
@@ -18,7 +11,6 @@ permissions:
   contents: read
 
 env:
-  VERSION: ${{ inputs.version }}
   # Dry run until the test release runs pass: then set PUBLISH, publish and `if:` of packagist to true.
   PUBLISH: false
 
@@ -29,15 +21,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
+      version: ${{ steps.check.outputs.version }}
       base-ref: ${{ steps.check.outputs.base-ref }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - id: check
-        env:
-          BASE_REF: ${{ inputs.base-ref || inputs.version }}
         run: |
+          VERSION="$(sed -n "s/.*'SURVEYJS_ADDON_VERSION', '\([^']*\)'.*/\1/p" surveyjs-forms-addon.php)"
+          [ -n "$VERSION" ] || { echo "::error file=surveyjs-forms-addon.php::SURVEYJS_ADDON_VERSION not found"; exit 1; }
+          echo "::notice::Releasing SurveyJS Forms Add-on $VERSION (SURVEYJS_ADDON_VERSION in surveyjs-forms-addon.php)"
+          echo "Version: **$VERSION**" >> "$GITHUB_STEP_SUMMARY"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           fail=0
           need() { grep -qF -- "$2" "$1" || { echo "::error file=$1::\"$2\" not found"; fail=1; }; }
           need surveyjs-forms-addon.php "'SURVEYJS_ADDON_MIN_BASE_VERSION', '$VERSION'"
@@ -46,13 +42,14 @@ jobs:
           for package in survey-core survey-creator-core survey-creator-js survey-js-ui; do
             need package.json "\"$package\": \"$library\""
           done
-          if [ "$BASE_REF" != "$VERSION" ] && [ "$PUBLISH" = true ]; then
-            echo "::error::Publishing needs the add-on built against SurveyJS Forms tag $VERSION, not $BASE_REF"
+          if git ls-remote --exit-code --tags https://github.com/surveyjs/surveyjs-wordpress.git "refs/tags/$VERSION" > /dev/null; then
+            BASE_REF="$VERSION"
+          elif [ "$PUBLISH" = true ]; then
+            echo "::error::SurveyJS Forms tag $VERSION does not exist yet: release SurveyJS Forms first"
             fail=1
-          fi
-          if [ "$BASE_REF" = "$VERSION" ] && ! git ls-remote --exit-code --tags https://github.com/surveyjs/surveyjs-wordpress.git "refs/tags/$VERSION" > /dev/null; then
-            echo "::error::SurveyJS Forms tag $VERSION does not exist yet: release SurveyJS Forms first, or pass base-ref for a dry run"
-            fail=1
+          else
+            BASE_REF=master
+            echo "::notice::Dry run: SurveyJS Forms tag $VERSION does not exist yet, building against SurveyJS Forms master"
           fi
           if [ "$PUBLISH" = true ] && ! curl -fsS "https://repo.packagist.org/p2/surveyjs/surveyjs-forms.json?t=$GITHUB_RUN_ID" | grep -qF "\"version\":\"$VERSION\""; then
             echo "::error::surveyjs/surveyjs-forms $VERSION is not on Packagist yet: wait for the Packagist job of the SurveyJS Forms release"
@@ -67,21 +64,21 @@ jobs:
     uses: ./.github/workflows/ci.yml
     with:
       base-ref: ${{ needs.verify.outputs.base-ref }}
-      release-version: ${{ inputs.version }}
+      release-version: ${{ needs.verify.outputs.version }}
 
   github-release:
-    name: GitHub Release
-    needs: ci
+    name: GitHub Release ${{ needs.verify.outputs.version }}
+    needs: [verify, ci]
     permissions:
       contents: write
     uses: surveyjs/surveyjs-wordpress/.github/workflows/github-release.yml@master
     with:
-      version: ${{ inputs.version }}
+      version: ${{ needs.verify.outputs.version }}
       publish: false
 
   cdn:
-    name: Upload zips to cdn.surveyjs.io
-    needs: [ci, github-release]
+    name: Upload ${{ needs.verify.outputs.version }} zips to cdn.surveyjs.io
+    needs: [verify, ci, github-release]
     if: ${{ !cancelled() && needs.ci.result == 'success' && needs.github-release.result != 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -90,6 +87,7 @@ jobs:
       name: cdn
       url: https://cdn.surveyjs.io/${{ vars.AZURE_BLOB_CONTAINER || 'wordpress' }}/surveyjs-forms-addon.zip
     env:
+      VERSION: ${{ needs.verify.outputs.version }}
       AZURE_STORAGE_CONNECTION_STRING: ${{ secrets.AZURE_CONNECTION_STRING }}
       CONTAINER: ${{ vars.AZURE_BLOB_CONTAINER || 'wordpress' }}
     steps:
@@ -110,11 +108,13 @@ jobs:
           upload "surveyjs-forms-vip-$VERSION.zip" surveyjs-forms-vip.zip
 
   packagist:
-    name: Packagist
-    needs: github-release
+    name: Packagist ${{ needs.verify.outputs.version }}
+    needs: [verify, github-release]
     if: false
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
     environment: packagist
     steps:
       - env:
