@@ -16,7 +16,7 @@ env:
 
 jobs:
   verify:
-    name: Release fields and SurveyJS Forms tag
+    name: Version and SurveyJS Forms tag
     if: github.repository == 'surveyjs/surveyjs-wordpress-addon'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -35,13 +35,6 @@ jobs:
           echo "Version: **$VERSION**" >> "$GITHUB_STEP_SUMMARY"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           fail=0
-          need() { grep -qF -- "$2" "$1" || { echo "::error file=$1::\"$2\" not found"; fail=1; }; }
-          need surveyjs-forms-addon.php "'SURVEYJS_ADDON_MIN_BASE_VERSION', '$VERSION'"
-          need composer.json "\"surveyjs/surveyjs-forms\": \"$VERSION\""
-          library="$(sed -n "s/.*'SURVEYJS_ADDON_LIBRARY_VERSION', '\([^']*\)'.*/\1/p" surveyjs-forms-addon.php)"
-          for package in survey-core survey-creator-core survey-creator-js survey-js-ui; do
-            need package.json "\"$package\": \"$library\""
-          done
           if git ls-remote --exit-code --tags https://github.com/surveyjs/surveyjs-wordpress.git "refs/tags/$VERSION" > /dev/null; then
             BASE_REF="$VERSION"
           elif [ "$PUBLISH" = true ]; then

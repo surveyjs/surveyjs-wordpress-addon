@@ -63,6 +63,15 @@ jobs:
             echo "::error file=surveyjs-forms-addon.php::Version is $version, the release is $RELEASE_VERSION"
             exit 1
           fi
+          fail=0
+          need() { grep -qF -- "$2" "$1" || { echo "::error file=$1::\"$2\" not found"; fail=1; }; }
+          need surveyjs-forms-addon.php "'SURVEYJS_ADDON_MIN_BASE_VERSION', '$version'"
+          need composer.json "\"surveyjs/surveyjs-forms\": \"$version\""
+          library="$(sed -n "s/.*'SURVEYJS_ADDON_LIBRARY_VERSION', '\([^']*\)'.*/\1/p" surveyjs-forms-addon.php)"
+          for package in survey-core survey-creator-core survey-creator-js survey-js-ui; do
+            need package.json "\"$package\": \"$library\""
+          done
+          [ "$fail" = 0 ] || exit 1
           node scripts/build.js --base-ref HEAD --base-repo base --out dist
           unzip -q "dist/surveyjs-forms-addon-$version.zip" -d dist
           unzip -q "dist/surveyjs-forms-vip-$version.zip" -d dist/vip
