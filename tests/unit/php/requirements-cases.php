@@ -69,7 +69,7 @@ test_run( array(
         );
     },
     'older-base' => function () {
-        test_declare_base( '3.0.0' );
+        test_declare_base( '2.5.7' );
         do_action( 'plugins_loaded' );
         return array(
             'creator' => has_action( 'surveyjs_editor_tabs', array( 'SurveyJS_Addon_Creator', 'tabs' ) ),
