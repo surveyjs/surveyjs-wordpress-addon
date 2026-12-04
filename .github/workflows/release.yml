@@ -11,8 +11,8 @@ permissions:
   contents: read
 
 env:
-  # Dry run until the test release runs pass: then set PUBLISH, publish and `if:` of packagist to true.
-  PUBLISH: false
+  # A dry run: false here, in publish and in `if:` of packagist.
+  PUBLISH: true
 
 jobs:
   verify:
@@ -67,7 +67,7 @@ jobs:
     uses: surveyjs/surveyjs-wordpress/.github/workflows/github-release.yml@master
     with:
       version: ${{ needs.verify.outputs.version }}
-      publish: false
+      publish: true
 
   cdn:
     name: Upload ${{ needs.verify.outputs.version }} zips to cdn.surveyjs.io
@@ -103,7 +103,7 @@ jobs:
   packagist:
     name: Packagist ${{ needs.verify.outputs.version }}
     needs: [verify, github-release]
-    if: false
+    if: true
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
