@@ -1,6 +1,6 @@
-# SurveyJS Forms Add-on
+# SurveyJS Forms Add-On
 
-SurveyJS Forms Add-on is an add-on for the free [SurveyJS Forms](https://wordpress.org/plugins/surveyjs/) WordPress plugin. SurveyJS Forms keeps your forms and entries; the add-on adds features on top of them:
+SurveyJS Forms Add-On is an add-on for the free [SurveyJS Forms](https://wordpress.org/plugins/surveyjs/) WordPress plugin. SurveyJS Forms keeps your forms and entries; the add-on adds features on top of them:
 
 - **Survey Creator** in the form editor: drag & drop designer, logic, translations, JSON editor and preview; a Basic preset keeps only what simple forms need.
 - **Charts** on each form's Entries page and a **Dashboard** with entries across all forms.
@@ -20,7 +20,7 @@ The add-on is distributed from [surveyjs.io](https://surveyjs.io/wordpress) and 
 ## Install from the zip
 
 1. Install and activate SurveyJS Forms: Plugins → Add New Plugin → search for "SurveyJS Forms".
-2. Download the SurveyJS Forms Add-on zip from https://surveyjs.io/wordpress.
+2. Download the SurveyJS Forms Add-On zip from https://surveyjs.io/wordpress.
 3. Plugins → Add New Plugin → Upload Plugin → choose the zip → Install Now → Activate Plugin.
 
 If you uploaded the add-on before SurveyJS Forms, WordPress doesn't let you activate it yet: in the add-on's row on the Plugins screen, follow "Requires: SurveyJS Forms" → Install Now → Activate, then activate the add-on.
@@ -64,7 +64,7 @@ composer require surveyjs/surveyjs-forms-addon
 <a id="vip"></a>
 ## WordPress VIP and git-managed sites
 
-On WordPress VIP (and any site whose code is deployed from a git repository) plugins can't be installed, updated or deleted in wp-admin: they are committed to the repository. There are two ways to get SurveyJS Forms and SurveyJS Forms Add-on there:
+On WordPress VIP (and any site whose code is deployed from a git repository) plugins can't be installed, updated or deleted in wp-admin: they are committed to the repository. There are two ways to get SurveyJS Forms and SurveyJS Forms Add-On there:
 
 - **Composer** — in the repository's `composer.json`:
 
@@ -80,7 +80,7 @@ On WordPress VIP (and any site whose code is deployed from a git repository) plu
 
   ```
   plugins/surveyjs/                      SurveyJS Forms
-  plugins/surveyjs-forms-addon/                  SurveyJS Forms Add-on
+  plugins/surveyjs-forms-addon/                  SurveyJS Forms Add-On
   client-mu-plugins/surveyjs-forms.php   loads both plugins with wpcom_vip_load_plugin()
   ```
 
@@ -90,9 +90,9 @@ On WordPress VIP (and any site whose code is deployed from a git repository) plu
 2. Unzip it into the root of your VIP repository (the one created from [vip-go-skeleton](https://github.com/Automattic/vip-go-skeleton)), so the files land in the existing `plugins/` and `client-mu-plugins/` folders. Keep the folder names `surveyjs` and `surveyjs-forms-addon`.
 3. Commit, open a pull request and merge it. VIP deploys the branch as usual.
 4. Open wp-admin → Plugins. You should see:
-   - SurveyJS Forms and SurveyJS Forms Add-on, both marked "Enabled via code";
+   - SurveyJS Forms and SurveyJS Forms Add-On, both marked "Enabled via code";
    - no Activate, Deactivate, Delete or Update links for them — they are managed in the repository;
-   - no auto-update or "Update SurveyJS Forms Add-on" button: the add-on never downloads updates on VIP.
+   - no auto-update or "Update SurveyJS Forms Add-On" button: the add-on never downloads updates on VIP.
 
    There is no activation step: both plugins create their database tables on the first request after the deploy. The SurveyJS Forms menu is available right away.
 
@@ -124,7 +124,7 @@ The pull request adds the full code of both plugins, so the VIP Code Analysis Bo
 
 ## Updates
 
-SurveyJS Forms and SurveyJS Forms Add-on are released together, with the same version number. How the add-on is updated depends on how you installed it:
+SurveyJS Forms and SurveyJS Forms Add-On are released together, with the same version number. How the add-on is updated depends on how you installed it:
 
 | Installed | How the add-on is updated |
 |---|---|
