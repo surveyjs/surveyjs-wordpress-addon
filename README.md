@@ -1,6 +1,6 @@
-# SurveyJS Forms Add-On for Wordpress
+# SurveyJS Forms Add-On for WordPress
 
-SurveyJS Forms Add-On for Wordpress is an add-on for the free [SurveyJS Forms](https://wordpress.org/plugins/surveyjs/) WordPress plugin. SurveyJS Forms keeps your forms and entries; the add-on adds features on top of them:
+SurveyJS Forms Add-On for WordPress is an add-on for the free [SurveyJS Forms](https://wordpress.org/plugins/surveyjs/) WordPress plugin. SurveyJS Forms keeps your forms and entries; the add-on adds features on top of them:
 
 - **Survey Creator** in the form editor: drag & drop designer, logic, translations, JSON editor and preview; a Basic preset keeps only what simple forms need.
 - **Charts** on each form's Entries page and a **Dashboard** with entries across all forms.
