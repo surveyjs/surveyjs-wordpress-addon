@@ -67,6 +67,10 @@ jobs:
           need() { grep -qF -- "$2" "$1" || { echo "::error file=$1::\"$2\" not found"; fail=1; }; }
           need surveyjs-forms-addon.php "'SURVEYJS_ADDON_MIN_BASE_VERSION', '$version'"
           need composer.json "\"surveyjs/surveyjs-forms\": \"$version\""
+          if ! awk -v h="= $version =" '$0 == h { f = 1; next } f && /^=+ .* =+$/ { exit } f && NF { found = 1 } END { exit !found }' changelog.txt; then
+            echo "::error file=changelog.txt::No \"= $version =\" section: the GitHub Release takes its notes from it"
+            fail=1
+          fi
           library="$(sed -n "s/.*'SURVEYJS_ADDON_LIBRARY_VERSION', '\([^']*\)'.*/\1/p" surveyjs-forms-addon.php)"
           for package in survey-core survey-creator-core survey-creator-js survey-js-ui; do
             need package.json "\"$package\": \"$library\""

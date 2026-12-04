@@ -1,0 +1,9 @@
+=== SurveyJS Forms Add-on Changelog ===
+
+= 3.0.0 =
+First release of the free SurveyJS Forms Add-on, for SurveyJS Forms 3.0.0. Built on SurveyJS 3.2.8.
+
+* Survey Creator, the drag & drop form designer, in the form editor, with Basic and Advanced presets.
+* Charts on each form's Entries page and a Dashboard with entries across all forms.
+* PDF export: entries and blank forms as PDF, a Download PDF button for respondents, PDFs in emails and password-protected PDFs.
+* AI assistants connected through MCP can change the add-on's PDF and admin settings.
