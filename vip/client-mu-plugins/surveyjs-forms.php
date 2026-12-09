@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: SurveyJS Forms loader
- * Description: Loads SurveyJS Forms and SurveyJS Forms Add-on from the plugins folder on WordPress VIP.
+ * Description: Loads SurveyJS Forms and SurveyJS Forms Add-On from the plugins folder on WordPress VIP.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

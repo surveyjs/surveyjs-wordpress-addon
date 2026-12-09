@@ -13,7 +13,7 @@ function usage(message) {
   if (message) console.error(message);
   console.error(`Usage: node scripts/build.js [options]
 
-  --ref <rev>          Add-on commit or tag to build (default HEAD).
+  --ref <rev>          Add-On commit or tag to build (default HEAD).
   --worktree           Build the add-on from the working tree (tracked and untracked files, minus .gitignore) instead of --ref.
   --out <dir>          Output folder (default dist/).
 
@@ -273,7 +273,7 @@ async function main() {
   }
   const leaked = addonEntries.find((entry) => NOT_IN_ADDON_ZIP.some((name) => entry.name === `surveyjs-forms-addon/${name}` || (name.endsWith("/") && entry.name.startsWith(`surveyjs-forms-addon/${name}`))));
   if (leaked) throw new Error(`${leaked.name} must not be in the add-on zip (add it to .gitattributes export-ignore).`);
-  console.log(`SurveyJS Forms Add-on ${version} (${addonSource.label})`);
+  console.log(`SurveyJS Forms Add-On ${version} (${addonSource.label})`);
 
   const base = await baseEntries(options, version);
   const baseMain = text(base.entries, "plugins/surveyjs/surveyjs.php");

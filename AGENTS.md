@@ -2,7 +2,7 @@
 
 ## Preparing a release
 
-The SurveyJS Forms Add-on and SurveyJS Forms (https://github.com/surveyjs/surveyjs-wordpress) are released together with the same version. The SurveyJS libraries keep their own version: change it only when asked.
+The SurveyJS Forms Add-On and SurveyJS Forms (https://github.com/surveyjs/surveyjs-wordpress) are released together with the same version. The SurveyJS libraries keep their own version: change it only when asked.
 
 When asked to prepare release X, first prepare it in SurveyJS Forms by its `AGENTS.md`, then change these files on `main`:
 

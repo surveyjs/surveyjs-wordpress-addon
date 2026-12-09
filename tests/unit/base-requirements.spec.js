@@ -16,7 +16,7 @@ test("a SurveyJS Forms without the classes the add-on uses turns the features of
   expect(result.disabled).toEqual(MODULES);
   expect(result.dashboard).toBe(false);
   expect(result.libs).toEqual([false, ""]);
-  expect(output).toContain("SurveyJS Forms Add-on turned off Survey Creator, Charts, Dashboard");
+  expect(output).toContain("SurveyJS Forms Add-On turned off Survey Creator, Charts, Dashboard");
   expect(output).toContain("SurveyJS_Themes::presets");
   expect(log).toBe("");
 });

@@ -16,7 +16,7 @@ function updater(command) {
   return JSON.parse(output.trim().split("\n").pop());
 }
 
-test.describe("SurveyJS Forms Add-on update offer", () => {
+test.describe("SurveyJS Forms Add-On update offer", () => {
   test.skip(!WP_CONTAINER, "Set WP_CONTAINER to the WordPress container name to fake an older add-on");
 
   test.afterAll(() => {

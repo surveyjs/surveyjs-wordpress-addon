@@ -61,7 +61,7 @@ class SurveyJS_Addon_Updater {
         $version = 'addon' === self::older() ? SurveyJS_Addon::base_version() : SURVEYJS_ADDON_VERSION;
         $page = esc_url( self::download_page_url() );
         return (object) array(
-            'name'          => 'SurveyJS Forms Add-on',
+            'name'          => 'SurveyJS Forms Add-On',
             'slug'          => 'surveyjs-forms-addon',
             'version'       => $version,
             'author'        => '<a href="https://surveyjs.io/">Devsoft Baltic OÜ</a>',
@@ -72,8 +72,8 @@ class SurveyJS_Addon_Updater {
             'icons'         => self::icons(),
             'sections'      => array(
                 'description' => '<p>' . esc_html__( 'Adds Survey Creator with the AI assistant, PDF export and analytics to SurveyJS Forms.', 'surveyjs-forms-addon' ) . '</p>'
-                    . '<p>' . esc_html__( 'SurveyJS Forms Add-on is released together with SurveyJS Forms and always has the same version.', 'surveyjs-forms-addon' ) . '</p>'
-                    . '<p><a href="' . $page . '" target="_blank" rel="noopener">' . esc_html__( 'SurveyJS Forms Add-on on surveyjs.io', 'surveyjs-forms-addon' ) . '</a></p>',
+                    . '<p>' . esc_html__( 'SurveyJS Forms Add-On is released together with SurveyJS Forms and always has the same version.', 'surveyjs-forms-addon' ) . '</p>'
+                    . '<p><a href="' . $page . '" target="_blank" rel="noopener">' . esc_html__( 'SurveyJS Forms Add-On on surveyjs.io', 'surveyjs-forms-addon' ) . '</a></p>',
                 'changelog'   => '<p><a href="' . esc_url( self::download_page_url() . '#changelog' ) . '" target="_blank" rel="noopener">' . esc_html__( 'See the changelog on surveyjs.io', 'surveyjs-forms-addon' ) . '</a></p>',
             ),
         );
@@ -114,9 +114,9 @@ class SurveyJS_Addon_Updater {
             return;
         }
         if ( self::enabled() ) {
-            echo ' <strong>' . esc_html__( 'SurveyJS Forms Add-on will be updated to the same version automatically.', 'surveyjs-forms-addon' ) . '</strong>';
+            echo ' <strong>' . esc_html__( 'SurveyJS Forms Add-On will be updated to the same version automatically.', 'surveyjs-forms-addon' ) . '</strong>';
         } elseif ( self::managed_by_composer() ) {
-            echo ' <strong>' . esc_html__( 'SurveyJS Forms Add-on is installed with Composer and is not updated here: update both plugins with Composer instead.', 'surveyjs-forms-addon' ) . '</strong>';
+            echo ' <strong>' . esc_html__( 'SurveyJS Forms Add-On is installed with Composer and is not updated here: update both plugins with Composer instead.', 'surveyjs-forms-addon' ) . '</strong>';
         }
     }
 
@@ -368,7 +368,7 @@ JS
         $error = '';
         if ( 'base' === $older ) {
             $title = __( 'Please update SurveyJS Forms', 'surveyjs-forms-addon' );
-            $message = __( 'SurveyJS Forms Add-on needs the latest SurveyJS Forms.', 'surveyjs-forms-addon' );
+            $message = __( 'SurveyJS Forms Add-On needs the latest SurveyJS Forms.', 'surveyjs-forms-addon' );
             $label = __( 'Update SurveyJS Forms', 'surveyjs-forms-addon' );
             if ( $can_update ) {
                 $updates = get_site_transient( 'update_plugins' );
@@ -377,9 +377,9 @@ JS
                     : network_admin_url( 'plugins.php' );
             }
         } else {
-            $title = __( 'Please update SurveyJS Forms Add-on', 'surveyjs-forms-addon' );
-            $message = __( 'SurveyJS Forms Add-on is older than SurveyJS Forms.', 'surveyjs-forms-addon' );
-            $label = __( 'Update SurveyJS Forms Add-on', 'surveyjs-forms-addon' );
+            $title = __( 'Please update SurveyJS Forms Add-On', 'surveyjs-forms-addon' );
+            $message = __( 'SurveyJS Forms Add-On is older than SurveyJS Forms.', 'surveyjs-forms-addon' );
+            $label = __( 'Update SurveyJS Forms Add-On', 'surveyjs-forms-addon' );
             $error = (string) get_site_option( self::ERROR, '' );
             if ( $can_update && self::enabled() ) {
                 $addon = self::addon_plugin();
@@ -400,7 +400,7 @@ JS
                     <?php
                     printf(
                         /* translators: %s: Composer command */
-                        esc_html__( 'SurveyJS Forms Add-on is installed with Composer. Update both plugins with %s', 'surveyjs-forms-addon' ),
+                        esc_html__( 'SurveyJS Forms Add-On is installed with Composer. Update both plugins with %s', 'surveyjs-forms-addon' ),
                         '<code>' . esc_html( self::COMPOSER_UPDATE ) . '</code>'
                     );
                     ?>
@@ -410,7 +410,7 @@ JS
                 <p>
                     <?php
                     /* translators: %s: error message */
-                    echo esc_html( sprintf( __( 'The last update of SurveyJS Forms Add-on failed: %s', 'surveyjs-forms-addon' ), $error ) );
+                    echo esc_html( sprintf( __( 'The last update of SurveyJS Forms Add-On failed: %s', 'surveyjs-forms-addon' ), $error ) );
                     ?>
                 </p>
             <?php endif; ?>

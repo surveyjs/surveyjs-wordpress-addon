@@ -38,14 +38,14 @@ test("The add-on is active next to SurveyJS Forms", async ({ page }) => {
   await expect(page.locator(".surveyjs-forms-addon-base-notice")).toHaveCount(0);
 });
 
-test("The Add-on tab has no license key, and a license_key left in the stored settings is dropped on save", async ({ page }) => {
+test("The Add-On tab has no license key, and a license_key left in the stored settings is dropped on save", async ({ page }) => {
   test.skip(!WP_CONTAINER, "Set WP_CONTAINER to the WordPress container name to write the stored settings");
   const original = php("addon-settings.php", "get");
   const stale = `e2e-stale-license-${Date.now()}`;
   try {
     php("addon-settings.php", "set", JSON.stringify({ ...(original || {}), license_key: stale }));
     await page.goto(SETTINGS_URL);
-    await expect(page.getByRole("heading", { name: "SurveyJS Forms Add-on" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "SurveyJS Forms Add-On" })).toBeVisible();
     await expect(page.locator("#wpbody-content")).not.toContainText(/license key/i);
     expect(await page.content()).not.toContain(stale);
     const mode = page.getByLabel("Color mode");

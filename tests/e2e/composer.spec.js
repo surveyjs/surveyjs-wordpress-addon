@@ -68,7 +68,7 @@ test.describe("The add-on installed with Composer", () => {
     await expect(page.locator(`${ADDON_ROW} .surveyjs-forms-addon-composer-note`)).toContainText(
       "Installed with Composer, so it doesn't update itself. Update both plugins with composer update surveyjs/surveyjs-forms-addon --with-dependencies"
     );
-    await expect(page.locator(BASE_UPDATE_ROW)).toContainText("SurveyJS Forms Add-on is installed with Composer and is not updated here");
+    await expect(page.locator(BASE_UPDATE_ROW)).toContainText("SurveyJS Forms Add-On is installed with Composer and is not updated here");
     await expect(page.locator(BASE_UPDATE_ROW)).not.toContainText("will be updated to the same version automatically");
   });
 });

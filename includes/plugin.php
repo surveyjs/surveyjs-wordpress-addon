@@ -94,7 +94,7 @@ class SurveyJS_Addon {
         }
         $message = sprintf(
             /* translators: 1: list of features, 2: installed SurveyJS Forms version */
-            __( 'SurveyJS Forms Add-on turned off %1$s: SurveyJS Forms %2$s does not have what they need. Update SurveyJS Forms and SurveyJS Forms Add-on to their latest versions.', 'surveyjs-forms-addon' ),
+            __( 'SurveyJS Forms Add-On turned off %1$s: SurveyJS Forms %2$s does not have what they need. Update SurveyJS Forms and SurveyJS Forms Add-On to their latest versions.', 'surveyjs-forms-addon' ),
             implode( ', ', array_map( array( __CLASS__, 'feature_label' ), array_keys( self::$disabled ) ) ),
             self::base_version()
         );
@@ -111,12 +111,12 @@ class SurveyJS_Addon {
             return;
         }
         if ( file_exists( WP_PLUGIN_DIR . '/surveyjs/surveyjs.php' ) ) {
-            $message = __( 'SurveyJS Forms Add-on needs the SurveyJS Forms plugin. Activate SurveyJS Forms to use the add-on.', 'surveyjs-forms-addon' );
+            $message = __( 'SurveyJS Forms Add-On needs the SurveyJS Forms plugin. Activate SurveyJS Forms to use the add-on.', 'surveyjs-forms-addon' );
             $link = array( admin_url( 'plugins.php' ), __( 'Go to Plugins', 'surveyjs-forms-addon' ) );
         } else {
             $message = sprintf(
                 /* translators: %s: minimum SurveyJS Forms version */
-                __( 'SurveyJS Forms Add-on needs the SurveyJS Forms plugin %s or later. Install and activate SurveyJS Forms to use the add-on.', 'surveyjs-forms-addon' ),
+                __( 'SurveyJS Forms Add-On needs the SurveyJS Forms plugin %s or later. Install and activate SurveyJS Forms to use the add-on.', 'surveyjs-forms-addon' ),
                 SURVEYJS_ADDON_MIN_BASE_VERSION
             );
             $link = array( admin_url( 'plugin-install.php?s=surveyjs&tab=search&type=term' ), __( 'Install SurveyJS Forms', 'surveyjs-forms-addon' ) );

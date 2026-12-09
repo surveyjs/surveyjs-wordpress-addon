@@ -31,7 +31,7 @@ jobs:
         run: |
           VERSION="$(sed -n "s/.*'SURVEYJS_ADDON_VERSION', '\([^']*\)'.*/\1/p" surveyjs-forms-addon.php)"
           [ -n "$VERSION" ] || { echo "::error file=surveyjs-forms-addon.php::SURVEYJS_ADDON_VERSION not found"; exit 1; }
-          echo "::notice::Releasing SurveyJS Forms Add-on $VERSION (SURVEYJS_ADDON_VERSION in surveyjs-forms-addon.php)"
+          echo "::notice::Releasing SurveyJS Forms Add-On $VERSION (SURVEYJS_ADDON_VERSION in surveyjs-forms-addon.php)"
           echo "Version: **$VERSION**" >> "$GITHUB_STEP_SUMMARY"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           fail=0

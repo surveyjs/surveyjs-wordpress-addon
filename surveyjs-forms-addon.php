@@ -1,6 +1,6 @@
 <?php
 /*
-Plugin Name: SurveyJS Forms Add-on
+Plugin Name: SurveyJS Forms Add-On
 Plugin URI: https://surveyjs.io/
 Description: Adds Survey Creator with the AI assistant, PDF export and analytics to SurveyJS Forms.
 Version: 3.0.0

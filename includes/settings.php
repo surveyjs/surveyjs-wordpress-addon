@@ -38,7 +38,7 @@ class SurveyJS_Addon_Settings {
             'sanitize_callback' => array( __CLASS__, 'sanitize' ),
             'default'           => self::defaults(),
         ) );
-        add_settings_section( self::SECTION, esc_html__( 'SurveyJS Forms Add-on', 'surveyjs-forms-addon' ), null, $page );
+        add_settings_section( self::SECTION, esc_html__( 'SurveyJS Forms Add-On', 'surveyjs-forms-addon' ), null, $page );
         add_settings_field( 'surveyjs_addon_creator', esc_html__( 'Form editor', 'surveyjs-forms-addon' ), array( __CLASS__, 'render_creator' ), $page, self::SECTION );
         add_settings_field( 'surveyjs_addon_creator_preset', esc_html__( 'Survey Creator preset', 'surveyjs-forms-addon' ), array( __CLASS__, 'render_creator_preset' ), $page, self::SECTION );
     }

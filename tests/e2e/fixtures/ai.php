@@ -14,12 +14,12 @@ if ( 'setup' === $command ) {
     $result['adapter'] = SurveyJS_AI::adapter_state();
     $result['addonSettings'] = SurveyJS_Addon_Settings::all();
     $result['form'] = SurveyJS_Forms::create( array(
-        'name' => 'E2E Add-on AI ' . time(),
+        'name' => 'E2E Add-On AI ' . time(),
         'json' => wp_json_encode( array( 'elements' => array( array( 'type' => 'text', 'name' => 'q1' ) ) ) ),
     ) );
     if ( wp_is_application_passwords_supported() ) {
         $created = WP_Application_Passwords::create_new_application_password( $user->ID, array(
-            'name'   => 'E2E Add-on AI',
+            'name'   => 'E2E Add-On AI',
             'app_id' => SurveyJS_AI::APP_ID,
         ) );
         $result['header'] = 'Basic ' . base64_encode( $user->user_login . ':' . $created[0] ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- builds the HTTP Basic header.

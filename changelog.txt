@@ -1,4 +1,4 @@
-=== SurveyJS Forms Add-on Changelog ===
+=== SurveyJS Forms Add-On Changelog ===
 
 = 3.0.0 =
 This is the first release of the free SurveyJS Forms Add-On. It requires [SurveyJS Forms for WordPress v3.0.0](https://github.com/surveyjs/surveyjs-wordpress#readme).

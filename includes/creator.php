@@ -150,7 +150,7 @@ class SurveyJS_Addon_Creator {
                 'mediaTitle'       => __( 'Choose a file', 'surveyjs-forms-addon' ),
                 'mediaButton'      => __( 'Use this file', 'surveyjs-forms-addon' ),
                 'uploadFailed'     => __( 'The file was not uploaded to the Media Library.', 'surveyjs-forms-addon' ),
-                'issuesInAdvanced' => __( 'The JSON Editor tab that shows these issues is part of the Advanced preset. Choose Advanced in SurveyJS Forms > Settings > Add-on > Survey Creator preset to review them.', 'surveyjs-forms-addon' ),
+                'issuesInAdvanced' => __( 'The JSON Editor tab that shows these issues is part of the Advanced preset. Choose Advanced in SurveyJS Forms > Settings > Add-On > Survey Creator preset to review them.', 'surveyjs-forms-addon' ),
             ),
         );
     }
